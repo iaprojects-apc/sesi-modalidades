@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SESI – Tabela de Valores | Modalidades Esportivas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bd:#003057;--bm:#0055a5;--ba:#009cde;--wh:#ffffff;--gl:#f4f7fb;--gm:#dde6f0;--tx:#1a2a3a}
+*{margin:0;padding:0;box-sizing:border-box}
+.hidden{display:none!important}
+body{font-family:'Barlow',sans-serif;background:var(--gl);color:var(--tx);min-height:100vh}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+header{background:linear-gradient(135deg,var(--bd) 0%,var(--bm) 60%,var(--ba) 100%);padding:40px 24px 32px;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05)}
+header::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(0,156,222,.15)}
+.hbadge{display:inline-block;background:var(--ba);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;padding:4px 14px;border-radius:20px;text-transform:uppercase;margin-bottom:12px}
+header h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.6rem,5vw,3.2rem);color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:1.1}
+header h1 span{color:var(--ba)}
+header p{color:rgba(255,255,255,.7);margin-top:8px;font-size:.9rem;letter-spacing:.5px}
+.hvig{display:inline-block;background:rgba(255,255,255,.13);color:rgba(255,255,255,.88);font-size:.75rem;font-weight:600;padding:4px 14px;border-radius:12px;margin-top:10px;letter-spacing:.5px}
+
+/* ── NAV DESKTOP (pills) ─────────────────────────────────── */
+.nav-strip{background:var(--bd);padding:12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.nav-strip::-webkit-scrollbar{display:none}
+.nav-pill{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12);padding:6px 14px;border-radius:20px;font-size:.76rem;font-weight:600;font-family:'Barlow',sans-serif;white-space:nowrap;transition:all .2s;cursor:pointer;letter-spacing:.5px;text-transform:uppercase}
+.nav-pill:hover,.nav-pill.active{background:var(--ba);color:#fff;border-color:var(--ba)}
+
+/* ── NAV MOBILE (acordeão) ───────────────────────────────── */
+.nav-mob{display:none;background:var(--bd);position:sticky;top:0;z-index:50}
+.nav-mob-toggle{width:100%;background:rgba(255,255,255,.06);border:none;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.8px}
+.nav-mob-toggle .ico{font-size:1rem}
+.nav-mob-toggle .lbl{flex:1;text-align:left}
+.nav-mob-toggle .count{background:var(--ba);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:10px;letter-spacing:.5px}
+.nav-arrow{font-size:.7rem;transition:transform .25s}
+.nav-arrow.open{transform:rotate(180deg)}
+.nav-mob-list{padding:10px 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid rgba(255,255,255,.08);max-height:260px;overflow-y:auto}
+.nav-mob-list .nav-pill{border-radius:8px;white-space:normal;text-align:left;font-size:.72rem;padding:7px 10px;line-height:1.3}
+
+/* ── MAIN GRID ───────────────────────────────────────────── */
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card{background:var(--wh);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,48,87,.08);border:1px solid var(--gm);transition:transform .25s,box-shadow .25s;animation:fadeUp .5s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,85,165,.14)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card-header{background:var(--bd);padding:16px 18px 13px;position:relative}
+.card-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ba),transparent)}
+.sport-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;color:#fff;text-transform:uppercase;letter-spacing:.5px;line-height:1.2}
+.sport-days{font-size:.68rem;font-weight:600;color:var(--ba);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.card-vig{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:5px}
+
+/* ── TABLE DESKTOP ───────────────────────────────────────── */
+.table-wrap{padding:0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead tr{background:#e8f2fb}
+thead th{padding:9px 12px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--bm)}
+thead th:last-child{text-align:right;color:var(--bd)}
+tbody tr{border-bottom:1px solid var(--gm);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#f0f7ff}
+td{padding:9px 12px;vertical-align:middle;line-height:1.4}
+td:last-child{text-align:right;font-weight:700;color:var(--bm);font-size:.9rem;white-space:nowrap}
+
+/* ── TABLE TAGS ──────────────────────────────────────────── */
+.label-period{display:inline-block;background:var(--bd);color:#fff;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.label-period.tarde{background:#e67e00}
+.label-period.manha{background:#1a8a3a}
+.label-period.noite{background:#2c2c6c}
+.label-period.fds{background:#8b1a6e}
+.freq-tag{font-size:.67rem;color:#888;display:block;font-weight:500}
+.age-tag{display:inline-block;background:#e8f2fb;color:var(--bm);font-size:.63rem;font-weight:600;padding:1px 6px;border-radius:10px;margin-top:2px}
+.horario-text{font-weight:600;color:var(--tx);display:block}
+
+/* ── CARD FOOTER ─────────────────────────────────────────── */
+.card-footer{padding:12px 16px 16px;background:var(--wh)}
+.btn-wa{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;padding:10px 16px!important;background:#25d366!important;color:#fff!important;border:none!important;border-radius:10px!important;font-family:'Barlow Condensed',sans-serif!important;font-weight:700!important;font-size:.86rem!important;letter-spacing:.8px!important;text-transform:uppercase!important;cursor:pointer!important;box-shadow:0 3px 10px rgba(37,211,102,.25)!important;transition:background .2s,transform .15s!important;margin-bottom:8px!important}
+.btn-wa:hover{background:#1ebe5d!important;transform:translateY(-2px)!important}
+.btn-exp{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;padding:10px 16px!important;background:var(--ba)!important;color:#fff!important;border:none!important;border-radius:10px!important;font-family:'Barlow Condensed',sans-serif!important;font-weight:700!important;font-size:.86rem!important;letter-spacing:.8px!important;text-transform:uppercase!important;cursor:pointer!important;box-shadow:0 3px 10px rgba(0,156,222,.25)!important;transition:background .2s,transform .15s!important}
+.btn-exp:hover{background:var(--bm)!important;transform:translateY(-2px)!important}
+footer{text-align:center;padding:24px 16px;background:var(--bd);color:rgba(255,255,255,.5);font-size:.78rem;letter-spacing:.5px}
+footer strong{color:var(--ba)}
+
+/* ── MOBILE TABLE – CARD STACK ───────────────────────────── */
+@media(max-width:540px){
+  .table-wrap{overflow-x:visible;padding:10px 12px;background:var(--gl)}
+  table,tbody{display:block;width:100%}
+  thead{display:none}
+  tbody tr{
+    display:block;background:var(--wh);
+    border:1px solid var(--gm);border-radius:10px;
+    margin-bottom:8px;padding:10px 12px;
+    box-shadow:0 1px 4px rgba(0,48,87,.06)
+  }
+  tbody tr:last-child{margin-bottom:0;border:1px solid var(--gm)}
+  tbody tr:hover{background:#f5faff}
+  td{
+    display:flex;align-items:flex-start;gap:8px;
+    padding:5px 0;border:none;
+    text-align:left!important;font-size:.82rem;
+  }
+  td::before{
+    content:attr(data-label);
+    font-size:.62rem;font-weight:700;text-transform:uppercase;
+    color:var(--bm);letter-spacing:.5px;
+    min-width:58px;flex-shrink:0;padding-top:3px;line-height:1.3
+  }
+  td:last-child{
+    margin-top:8px;background:var(--bm);
+    border-radius:7px;padding:7px 12px!important;
+    font-size:.94rem!important;font-weight:700!important;
+    color:#fff!important;white-space:normal!important;
+    justify-content:space-between;
+  }
+  td:last-child::before{color:rgba(255,255,255,.75)}
+}
+
+/* ── RESPONSIVE GRID ─────────────────────────────────────── */
+@media(max-width:720px){
+  main{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px 12px 50px}
+}
+@media(max-width:480px){
+  main{grid-template-columns:1fr;gap:14px;padding:16px 10px 44px}
+  .sport-name{font-size:1.2rem}
+  .card-header{padding:13px 14px 11px}
+}
+
+/* ── SWITCH NAV: desktop ↔ mobile ────────────────────────── */
+@media(min-width:641px){
+  .nav-mob{display:none}
+  .nav-strip{display:flex}
+}
+@media(max-width:640px){
+  .nav-strip{display:none}
+  .nav-mob{display:block}
+}
+
+/* ════════════════════════════════════════════════════════════
+   ADMIN STYLES
+   ════════════════════════════════════════════════════════════ */
+.adm-trig{position:fixed;bottom:20px;right:20px;background:rgba(0,48,87,.75);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1);width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;z-index:200;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.adm-trig:hover{color:#fff;background:var(--bm)}
+.back-btn{position:fixed;bottom:20px;right:20px;background:var(--bm);color:#fff;border:none;padding:8px 16px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;z-index:200;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:all .2s}
+.back-btn:hover{background:var(--bd)}
+.overlay{position:fixed;inset:0;background:rgba(0,20,45,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.login-box{background:#fff;border-radius:16px;overflow:hidden;width:100%;max-width:380px;box-shadow:0 24px 64px rgba(0,0,0,.45);animation:fadeUp .3s ease}
+.lhdr{background:linear-gradient(135deg,var(--bd),var(--bm));padding:32px 28px;text-align:center;color:#fff}
+.lhdr .lic{font-size:2.4rem;display:block;margin-bottom:10px}
+.lhdr h2{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.lhdr p{color:rgba(255,255,255,.65);font-size:.82rem;margin-top:5px}
+.lbdy{padding:24px 28px}
+.lbdy label{display:block;font-size:.74rem;font-weight:700;color:var(--bd);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.linput{width:100%;padding:11px 14px;border:2px solid var(--gm);border-radius:8px;font-size:.95rem;font-family:'Barlow',sans-serif;transition:border-color .2s;margin-bottom:10px;color:var(--tx)}
+.linput:focus{outline:none;border-color:var(--ba)}
+.lerr{background:#fef2f2;color:#dc2626;font-size:.8rem;padding:8px 12px;border-radius:6px;margin-bottom:10px;font-weight:600}
+.adm-panel{position:fixed;inset:0;background:#f1f5f9;z-index:900;overflow-y:auto;display:flex;flex-direction:column}
+.adm-top{background:var(--bd);color:#fff;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-wrap:wrap;gap:8px}
+.adm-title{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.8px;text-transform:uppercase}
+.adm-badge{background:var(--ba);font-size:.62rem;padding:2px 8px;border-radius:10px;letter-spacing:1px}
+.adm-acts{display:flex;gap:8px;flex-wrap:wrap}
+.adm-tabs{background:#fff;border-bottom:2px solid var(--gm);display:flex;padding:0 24px;overflow-x:auto;scrollbar-width:none;align-items:stretch}
+.adm-tabs::-webkit-scrollbar{display:none}
+.tab-btn{padding:13px 18px;font-size:.83rem;font-weight:600;background:none;border:none;cursor:pointer;color:#777;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;font-family:'Barlow',sans-serif;white-space:nowrap}
+.tab-btn:hover{color:var(--bm)}
+.tab-btn.active{color:var(--bm);border-bottom-color:var(--ba)}
+/* Breadcrumb / Voltar */
+.tab-back-bar{background:#f8fafc;border-bottom:1px solid var(--gm);padding:7px 24px;display:flex;align-items:center;gap:10px;min-height:38px}
+.tab-back-bar.hidden{display:none!important}
+.tab-back-btn{appearance:none;background:none;border:none;color:var(--bm);font-family:'Barlow',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;transition:all .15s}
+.tab-back-btn:hover{background:#e8f2fb;color:var(--bd)}
+.tab-breadcrumb{display:flex;align-items:center;gap:5px;font-size:.78rem;flex-wrap:wrap}
+.crumb{color:#94a3b8;cursor:pointer;padding:2px 4px;border-radius:4px;transition:all .15s}
+.crumb:hover{color:var(--bm);background:#e8f2fb}
+.crumb.cur{color:var(--bm);font-weight:700;cursor:default}
+.crumb.cur:hover{background:none}
+.sep{color:#cbd5e1;font-size:.65rem;user-select:none}
+.adm-body{flex:1;padding:24px;max-width:960px;width:100%;margin:0 auto}
+.asec{background:#fff;border-radius:12px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid #e5edf5}
+.asec h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;color:var(--bd);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gm);letter-spacing:.5px}
+.asec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.asec-hdr h3{margin:0;padding:0;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;text-transform:uppercase;color:var(--bd)}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.73rem;font-weight:700;color:#555;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.fg input[type="text"],.fg input[type="url"],.fg input[type="password"],.fg input[type="date"],.fg select{width:100%;padding:9px 12px;border:2px solid var(--gm);border-radius:8px;font-size:.9rem;font-family:'Barlow',sans-serif;color:var(--tx);transition:border-color .2s;background:#fff}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--ba)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 88px;gap:14px;align-items:start}
+.cs2{grid-column:span 2}
+.clist{display:flex;flex-direction:column;gap:10px}
+.acc{background:#fff;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e5edf5;gap:14px;flex-wrap:wrap}
+.aci{display:flex;align-items:center;gap:14px;flex:1;min-width:180px}
+.ace{font-size:1.75rem;flex-shrink:0}
+.acn{font-weight:700;font-size:.93rem;color:var(--bd)}
+.acm{font-size:.75rem;color:#888;margin-top:2px}
+.aca{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* Status ativo/inativo no admin */
+.acc.off{background:#f8fafc;border-color:#e2e8f0}
+.acc.off .acn{color:#94a3b8;text-decoration:line-through}
+.acc.off .acm{color:#b0bec5}
+.acc.off .ace{filter:grayscale(1);opacity:.5}
+.acc-status{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.4px;text-transform:uppercase;flex-shrink:0}
+.acc-status.on{background:#d1fae5;color:#065f46}
+.acc-status.off{background:#fee2e2;color:#991b1b}
+.bs-ton{background:#d1fae5;color:#065f46}.bs-ton:hover{background:#059669;color:#fff}
+.bs-tof{background:#fff3cd;color:#92400e}.bs-tof:hover{background:#f59e0b;color:#fff}
+.del-confirm{display:none;background:#fff;border:1px solid #fca5a5;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.78rem;color:#dc2626;width:100%}
+.del-confirm.show{display:block}
+.del-confirm p{margin-bottom:8px;font-weight:600}
+.del-confirm .del-btns{display:flex;gap:6px}
+.ce-modal{background:#fff;border-radius:16px;width:100%;max-width:750px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 28px 72px rgba(0,0,0,.45);animation:fadeUp .3s ease}
+.ce-hdr{background:var(--bd);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;color:#fff;flex-shrink:0}
+.ce-hdr h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.5px}
+.btnx{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.1rem;cursor:pointer;padding:4px 8px;border-radius:4px;transition:all .15s;line-height:1}
+.btnx:hover{color:#fff;background:rgba(255,255,255,.15)}
+.ce-body{flex:1;overflow-y:auto;padding:20px 24px}
+.ce-foot{padding:16px 24px;background:var(--gl);border-top:1px solid var(--gm);display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}
+.rows-sec{margin-top:20px;border-top:1px solid var(--gm);padding-top:16px}
+.rows-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rows-lbl{font-size:.8rem;font-weight:700;text-transform:uppercase;color:var(--bd);letter-spacing:.5px}
+.re{border:1px solid #e5edf5;border-radius:8px;margin-bottom:10px;overflow:hidden;background:#fafcff}
+.re-hdr{background:#e8f2fb;padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.re-num{font-size:.72rem;font-weight:700;color:var(--bm);letter-spacing:.5px}
+.re-del{background:none;border:none;color:#dc2626;cursor:pointer;font-size:.75rem;padding:2px 7px;border-radius:4px;font-weight:700;transition:all .15s}
+.re-del:hover{background:#fee2e2}
+.re-grid{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.re-grid .fg{margin-bottom:0}
+.re-grid .fg label{font-size:.67rem}
+.btnp{appearance:none;background:var(--bm);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:background .2s}
+.btnp:hover{background:var(--bd)}
+.btno{appearance:none;background:transparent;color:var(--bm);border:2px solid var(--bm);padding:9px 20px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .2s}
+.btno:hover{background:var(--bm);color:#fff}
+.bsm{appearance:none;padding:6px 12px;border-radius:6px;font-size:.75rem;font-weight:700;font-family:'Barlow',sans-serif;cursor:pointer;transition:all .15s;border:none}
+.bs-s{background:#e8f2fb;color:var(--bm)}.bs-s:hover{background:var(--bm);color:#fff}
+.bs-d{background:#fee2e2;color:#dc2626}.bs-d:hover{background:#dc2626;color:#fff}
+.bs-g{background:#f1f5f9;color:#555}.bs-g:hover{background:#e2e8f0}
+.bs-a{background:var(--ba);color:#fff}.bs-a:hover{background:var(--bm)}
+.smsg{padding:10px 14px;border-radius:8px;font-size:.82rem;font-weight:600;margin-bottom:12px}
+.smsg.err{background:#fee2e2;color:#dc2626}
+.smsg.ok{background:#d1fae5;color:#059669}
+.info-text{font-size:.82rem;color:#666;margin-bottom:14px;line-height:1.5}
+code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-size:.85rem}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bd);color:#fff;padding:11px 24px;border-radius:24px;font-size:.88rem;font-weight:600;z-index:2000;pointer-events:none;transition:transform .3s ease;box-shadow:0 4px 16px rgba(0,0,0,.28);white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){
+  .fg2,.fg3{grid-template-columns:1fr}
+  .cs2{grid-column:span 1}
+  .acc{flex-direction:column;align-items:flex-start}
+  .adm-top{flex-direction:column;align-items:flex-start}
+  .adm-body{padding:14px}
+  .asec{padding:16px}
+  .ce-body{padding:14px 16px}
+  .ce-foot{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- PUBLIC VIEW -->
+<header id="appHeader"></header>
+
+<!-- NAV DESKTOP -->
+<nav class="nav-strip" id="navStrip"></nav>
+
+<!-- NAV MOBILE -->
+<div class="nav-mob" id="navMob">
+  <button class="nav-mob-toggle" id="navToggle" onclick="toggleNav()">
+    <span class="ico">☰</span>
+    <span class="lbl" id="navLbl">Selecionar Modalidade</span>
+    <span class="count" id="navCount">0</span>
+    <span class="nav-arrow" id="navArrow">▼</span>
+  </button>
+  <div id="navMobList" class="nav-mob-list hidden"></div>
+</div>
+
+<main id="mainGrid"></main>
+<footer id="appFooter"></footer>
+
+<!-- Botões flutuantes -->
+<button id="admTrig" class="adm-trig" title="Acesso Administrativo" onclick="handleTrig()">⚙</button>
+<button id="backBtn" class="back-btn hidden" onclick="showPanel()">⚙ Painel Admin</button>
+
+<!-- LOGIN -->
+<div id="loginOv" class="overlay hidden">
+  <div class="login-box">
+    <div class="lhdr">
+      <span class="lic">🔐</span>
+      <h2>Acesso Administrativo</h2>
+      <p>SESI – Gestão de Conteúdo</p>
+    </div>
+    <div class="lbdy">
+      <label for="lpwd">Senha de Administrador</label>
+      <input type="password" id="lpwd" class="linput" placeholder="••••••••" />
+      <div id="lerr" class="lerr hidden">Senha incorreta. Tente novamente.</div>
+      <button onclick="doLogin()" class="btnp" style="width:100%;margin-bottom:8px">Entrar</button>
+      <button onclick="hideLogin()" class="btno" style="width:100%">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admPanel" class="adm-panel hidden">
+  <div class="adm-top">
+    <div class="adm-title">⚙ Painel Administrativo <span class="adm-badge">SESI</span></div>
+    <div class="adm-acts">
+      <button onclick="goPublic()" class="bsm bs-s">👁 Ver Tabela</button>
+      <button onclick="doLogout()" class="bsm bs-d">Sair</button>
+    </div>
+  </div>
+  <div class="adm-tabs">
+    <button class="tab-btn active" data-tab="cfg"    onclick="swTab('cfg')">⚙️ Configurações</button>
+    <button class="tab-btn"        data-tab="cursos" onclick="swTab('cursos')">🏅 Modalidades</button>
+    <button class="tab-btn"        data-tab="senha"  onclick="swTab('senha')">🔐 Alterar Senha</button>
+    <button class="tab-btn"        data-tab="bkp"    onclick="swTab('bkp')">💾 Backup</button>
+  </div>
+  <!-- Breadcrumb / Voltar -->
+  <div class="tab-back-bar hidden" id="backBar">
+    <button class="tab-back-btn" onclick="backTab()">← Voltar</button>
+    <div class="tab-breadcrumb" id="breadcrumb"></div>
+  </div>
+  <div class="adm-body">
+
+    <!-- CONFIGURAÇÕES -->
+    <div id="tab-cfg" class="tab-pane">
+      <div class="asec">
+        <h3>📅 Período de Divulgação / Vigência</h3>
+        <div class="fg2">
+          <div class="fg">
+            <label>Mês de Publicação</label>
+            <select id="cfg-mes">
+              <option value="">-- Não definido --</option>
+              <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+              <option>Abril</option><option>Maio</option><option>Junho</option>
+              <option>Julho</option><option>Agosto</option><option>Setembro</option>
+              <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Ano de Publicação</label>
+            <input type="text" id="cfg-ano" placeholder="Ex: 2025" maxlength="4" />
+          </div>
+        </div>
+        <p class="info-text">Exibido no cabeçalho e rodapé da tabela pública.</p>
+      </div>
+      <div class="asec">
+        <h3>🔗 Links de Contato</h3>
+        <div class="fg"><label>Link do WhatsApp</label><input type="url" id="cfg-wa" placeholder="https://wa.me/..." /></div>
+        <div class="fg"><label>Link Aula Experimental</label><input type="url" id="cfg-form" placeholder="https://forms.gle/..." /></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onclick="saveCfg()" class="btnp">💾 Salvar Configurações</button>
+        <button onclick="resetDefault()" class="bsm bs-d" style="padding:10px 16px;font-size:.82rem">🔄 Redefinir Padrão</button>
+      </div>
+    </div>
+
+    <!-- MODALIDADES -->
+    <div id="tab-cursos" class="tab-pane hidden">
+      <div class="asec-hdr">
+        <h3>🏅 Modalidades Esportivas</h3>
+        <button onclick="openNew()" class="btnp">+ Nova Modalidade</button>
+      </div>
+      <div id="clist" class="clist"></div>
+    </div>
+
+    <!-- SENHA -->
+    <div id="tab-senha" class="tab-pane hidden">
+      <div class="asec" style="max-width:420px">
+        <h3>🔐 Alterar Senha Administrativa</h3>
+        <p class="info-text">Senha padrão inicial: <code>sesi2025</code></p>
+        <div id="smsg-s" class="smsg hidden"></div>
+        <div class="fg"><label>Senha Atual</label><input type="password" id="s-at" /></div>
+        <div class="fg"><label>Nova Senha (mínimo 6 caracteres)</label><input type="password" id="s-nv" /></div>
+        <div class="fg"><label>Confirmar Nova Senha</label><input type="password" id="s-cf" /></div>
+        <button onclick="alterSenha()" class="btnp">🔐 Alterar Senha</button>
+      </div>
+    </div>
+
+    <!-- BACKUP -->
+    <div id="tab-bkp" class="tab-pane hidden">
+      <div class="asec">
+        <h3>📥 Exportar Backup</h3>
+        <p class="info-text">Baixe um arquivo JSON com todas as modalidades, horários e configurações.</p>
+        <button onclick="exportar()" class="btnp">📥 Baixar Backup (JSON)</button>
+      </div>
+      <div class="asec">
+        <h3>📤 Importar Dados</h3>
+        <p class="info-text">Restaure a partir de um backup. <strong>Os dados atuais serão substituídos.</strong></p>
+        <label class="btnp" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px">
+          📤 Selecionar Arquivo
+          <input type="file" accept=".json" onchange="importar(this)" style="display:none">
+        </label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDITOR DE MODALIDADE -->
+<div id="ceOv" class="overlay hidden" style="z-index:1100">
+  <div class="ce-modal">
+    <div class="ce-hdr">
+      <h2 id="ceTitle">Nova Modalidade</h2>
+      <button onclick="closeModal()" class="btnx">✕</button>
+    </div>
+    <div class="ce-body">
+      <input type="hidden" id="ce-idx" value="-1" />
+      <div class="fg3">
+        <div class="fg cs2"><label>Nome da Modalidade *</label><input type="text" id="ce-nome" placeholder="Ex: Natação, Judô..." /></div>
+        <div class="fg"><label>Emoji</label><input type="text" id="ce-emoji" placeholder="🏊" maxlength="4" style="text-align:center;font-size:1.3rem" /></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label>Dias da Semana</label><input type="text" id="ce-dias" placeholder="Ex: Segunda, Quarta e Sexta" /></div>
+        <div class="fg"><label>Rótulo no Menu (opcional)</label><input type="text" id="ce-nav" placeholder="Vazio = usa o nome" /></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label>Data de Início</label><input type="date" id="ce-ini" /></div>
+        <div class="fg"><label>Data de Encerramento</label><input type="date" id="ce-fim" /></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label>Título Coluna 1</label><input type="text" id="ce-c1" placeholder="Turno" /></div>
+        <div class="fg"><label>Título Coluna 2</label><input type="text" id="ce-c2" placeholder="Horário / Faixa" /></div>
+      </div>
+      <div class="rows-sec">
+        <div class="rows-hdr">
+          <span class="rows-lbl">⏰ Horários e Valores</span>
+          <button onclick="addRow()" class="bsm bs-a">+ Adicionar Horário</button>
+        </div>
+        <div id="rowsCt"></div>
+      </div>
+    </div>
+    <div class="ce-foot">
+      <button onclick="closeModal()" class="btno">Cancelar</button>
+      <button onclick="saveCourse()" class="btnp">💾 Salvar Modalidade</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SK='sesi_tab_v4',PK='sesi_pw_v4',DP='sesi2025';
+let D=null,logged=false,rows=[];
+
+/* ── DADOS PADRÃO ─────────────────────────────────────────── */
+const DD={
+  meta:{mes:'',ano:new Date().getFullYear()+'',wa:'https://wa.me/message/I4YSP5CYRGURC1',exp:'https://forms.gle/jwcpff4SEnovZMnYA'},
+  cursos:[
+    {id:'tenis',nome:'Tênis',emoji:'🎾',dias:'Conforme horário agendado',nav:'🎾 Tênis',ini:'',fim:'',c1:'Frequência / Grupo',c2:'Tempo',linhas:[
+      {p:'',pl:'',fr:'1× Semana',ex:'',hr:'30 min',fx:'',vl:'R$ 190,00'},
+      {p:'',pl:'',fr:'2× Semana',ex:'',hr:'30 min',fx:'',vl:'R$ 360,00'},
+      {p:'',pl:'',fr:'3× Semana',ex:'',hr:'30 min',fx:'',vl:'R$ 490,00'},
+      {p:'',pl:'',fr:'1× Semana',ex:'',hr:'60 min',fx:'',vl:'R$ 360,00'},
+      {p:'',pl:'',fr:'2× Semana',ex:'',hr:'60 min',fx:'',vl:'R$ 660,00'},
+      {p:'',pl:'',fr:'1× Semana',ex:'',hr:'60 min',fx:'Grupo Alunos SESI Escola',vl:'R$ 130,00'},
+      {p:'',pl:'',fr:'1× Semana',ex:'',hr:'60 min',fx:'Grupo aos Sábados',vl:'R$ 200,00'},
+      {p:'',pl:'',fr:'2× Semana',ex:'',hr:'60 min',fx:'Grupo',vl:'R$ 290,00'},
+      {p:'fds',pl:'Final de Semana',fr:'',ex:'Alunos Matriculados',hr:'—',fx:'',vl:'R$ 120,00'},
+      {p:'fds',pl:'Final de Semana',fr:'',ex:'Alunos Não Matriculados',hr:'—',fx:'',vl:'R$ 155,00'}
+    ]},
+    {id:'natacao-seg',nome:'Natação',emoji:'🏊',dias:'Segunda, Quarta e Sexta',nav:'🏊 Natação Seg/Qua/Sex',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'manha',pl:'Manhã',fr:'3× Manhã',ex:'',hr:'8h às 8h50',fx:'Acima de 8 anos',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'3× Tarde',ex:'',hr:'16h às 16h50',fx:'Acima de 8 anos',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'3× Tarde',ex:'',hr:'17h às 17h50',fx:'3 a 5 anos (Adaptação)',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'3× Tarde',ex:'',hr:'17h às 17h50',fx:'6 a 11 anos',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'3× Tarde',ex:'',hr:'18h20 às 19h10',fx:'3 a 5 anos (Adaptação)',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'3× Tarde',ex:'',hr:'18h20 às 19h10',fx:'Acima de 7 anos',vl:'R$ 190,00'},
+      {p:'noite',pl:'Noite',fr:'3× Noite',ex:'',hr:'19h10 às 20h00',fx:'Acima de 15 anos',vl:'R$ 190,00'}
+    ]},
+    {id:'futbol',nome:'Futebol de Campo',emoji:'⚽',dias:'Segunda, Quarta e Sexta',nav:'⚽ Futebol de Campo',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h30 às 18h30',fx:'6 a 8 anos',vl:'R$ 135,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'18h30 às 19h30',fx:'9 a 11 anos',vl:'R$ 135,00'}
+    ]},
+    {id:'hidro-seg',nome:'Hidroginástica',emoji:'💧',dias:'Segunda, Quarta e Sexta',nav:'💧 Hidroginástica Seg/Qua/Sex',ini:'',fim:'',c1:'Turno',c2:'Horário',linhas:[
+      {p:'manha',pl:'Manhã',fr:'',ex:'',hr:'07h às 07h50',fx:'',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h às 17h50',fx:'',vl:'R$ 190,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'18h20 às 19h10',fx:'',vl:'R$ 190,00'}
+    ]},
+    {id:'hidro-ter',nome:'Hidroginástica',emoji:'💧',dias:'Terça e Quinta',nav:'💧 Hidroginástica Ter/Qui',ini:'',fim:'',c1:'Turno',c2:'Horário',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h00 às 17h50',fx:'',vl:'R$ 160,00'}
+    ]},
+    {id:'natacao-ter',nome:'Natação',emoji:'🏊',dias:'Terça e Quinta',nav:'🏊 Natação Ter/Qui',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'2× Tarde',ex:'',hr:'16h às 16h50',fx:'Acima de 7 anos',vl:'R$ 160,00'},
+      {p:'tarde',pl:'Tarde',fr:'2× Tarde',ex:'',hr:'17h às 17h50',fx:'Acima de 7 anos',vl:'R$ 160,00'},
+      {p:'tarde',pl:'Tarde',fr:'2× Tarde',ex:'',hr:'18h20 às 19h10',fx:'5 a 8 anos',vl:'R$ 160,00'},
+      {p:'tarde',pl:'Tarde',fr:'2× Tarde',ex:'',hr:'18h20 às 19h10',fx:'Acima de 8 anos',vl:'R$ 160,00'},
+      {p:'noite',pl:'Noite',fr:'2× Noite',ex:'',hr:'19h10 às 20h00',fx:'Acima de 15 anos',vl:'R$ 160,00'}
+    ]},
+    {id:'volei-ter',nome:'Voleibol',emoji:'🏐',dias:'Terça e Quinta',nav:'🏐 Voleibol Ter/Qui',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h30 às 18h30',fx:'Acima de 14 anos',vl:'R$ 115,00'},
+      {p:'noite',pl:'Noite',fr:'',ex:'',hr:'18h30 às 19h30',fx:'Acima de 8 anos',vl:'R$ 115,00'},
+      {p:'noite',pl:'Noite',fr:'',ex:'',hr:'19h30 às 20h30',fx:'Acima de 8 anos',vl:'R$ 115,00'}
+    ]},
+    {id:'volei-seg',nome:'Voleibol',emoji:'🏐',dias:'Segunda, Quarta e Sexta',nav:'🏐 Voleibol Seg/Qua/Sex',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h30 às 18h50',fx:'8 a 13 anos (Adaptação)',vl:'R$ 140,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'18h30 às 19h30',fx:'Acima de 14 anos',vl:'R$ 140,00'}
+    ]},
+    {id:'judo',nome:'Judô',emoji:'🥋',dias:'Terça e Quinta',nav:'🥋 Judô',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'18h às 19h',fx:'Acima de 11 anos',vl:'R$ 115,00'}
+    ]},
+    {id:'basquete',nome:'Basquetebol',emoji:'🏀',dias:'Segunda, Quarta e Sexta',nav:'🏀 Basquetebol',ini:'',fim:'',c1:'Turno',c2:'Horário / Faixa',linhas:[
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'16h às 17h',fx:'Acima de 8 anos',vl:'R$ 130,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'17h às 18h',fx:'Acima de 8 anos',vl:'R$ 130,00'},
+      {p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'18h às 19h',fx:'Acima de 8 anos',vl:'R$ 130,00'}
+    ]}
+  ]
+};
+
+/* ── STORAGE ──────────────────────────────────────────────── */
+function load(){try{const r=localStorage.getItem(SK);D=r?JSON.parse(r):JSON.parse(JSON.stringify(DD))}catch(_){D=JSON.parse(JSON.stringify(DD))}}
+function save(){localStorage.setItem(SK,JSON.stringify(D))}
+function getPw(){return localStorage.getItem(PK)||DP}
+function setPw(p){localStorage.setItem(PK,p)}
+
+/* ── HELPERS ──────────────────────────────────────────────── */
+function esc(s){if(s==null)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function fd(d){if(!d)return'';try{const[y,m,dd]=d.split('-');return dd+'/'+m+'/'+y}catch(_){return d}}
+function openLink(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+let _tt;function toast(m){clearTimeout(_tt);const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');_tt=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ── MOBILE NAV ───────────────────────────────────────────── */
+function toggleNav(){
+  const list=document.getElementById('navMobList');
+  const arrow=document.getElementById('navArrow');
+  const isOpen=!list.classList.contains('hidden');
+  list.classList.toggle('hidden',isOpen);
+  arrow.classList.toggle('open',!isOpen);
+}
+function closeNavMob(){
+  document.getElementById('navMobList').classList.add('hidden');
+  document.getElementById('navArrow').classList.remove('open');
+}
+function goTo(id){
+  closeNavMob();
+  const el=document.getElementById(id);
+  if(!el)return;
+  // Account for sticky nav height
+  const navH=(document.getElementById('navStrip').offsetHeight||document.getElementById('navMob').offsetHeight||0);
+  const top=el.getBoundingClientRect().top+window.scrollY-navH-8;
+  window.scrollTo({top,behavior:'smooth'});
+}
+
+/* ── PUBLIC RENDER ────────────────────────────────────────── */
+function renderAll(){rHdr();rNav();rCards();rFtr()}
+
+function rHdr(){
+  const{mes:m,ano:a}=D.meta;
+  const v=(m||a)?`<div class="hvig">📅 Tabela vigente: ${esc(m)}${m&&a?'/':''}${esc(a)}</div>`:'';
+  document.getElementById('appHeader').innerHTML=`
+    <div class="hbadge">Serviço Social da Indústria</div>
+    <h1>Tabela de Valores<br><span>Modalidades Esportivas</span></h1>
+    <p>Selecione a modalidade e confira horários e mensalidades</p>${v}`;
+}
+
+function rNav(){
+  const ativos=D.cursos.filter(c=>c.ativo!==false);
+  const pills=ativos.map(c=>{
+    const lb=c.nav||(c.emoji+' '+c.nome);
+    return`<button class="nav-pill" onclick="goTo('${esc(c.id)}')">${esc(lb)}</button>`;
+  }).join('');
+  document.getElementById('navStrip').innerHTML=pills;
+  document.getElementById('navLbl').textContent='Selecionar Modalidade';
+  document.getElementById('navCount').textContent=ativos.length;
+  document.getElementById('navMobList').innerHTML=pills;
+}
+
+const WASVG=`<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+function mkCard(c,i){
+  const v=(c.ini||c.fim)?`<div class="card-vig">📅 ${c.ini?'Início: '+fd(c.ini):''}${c.ini&&c.fim?' – ':''}${c.fim?'Encerramento: '+fd(c.fim):''}</div>`:'';
+  const lbl1=esc(c.c1||'Turno');
+  const lbl2=esc(c.c2||'Horário');
+  const rs=(c.linhas||[]).map(l=>{
+    let a='';
+    if(l.p) a+=`<span class="label-period ${esc(l.p)}">${esc(l.pl||l.p)}</span>`;
+    if(l.fr) a+=`${l.p?'<br>':''}<span class="freq-tag">${esc(l.fr)}</span>`;
+    if(l.ex) a+=`${(l.p||l.fr)?'<br>':''}${esc(l.ex)}`;
+    if(!a)   a='<span class="freq-tag">—</span>';
+    let b='';
+    if(l.hr) b+=`<span class="horario-text">${esc(l.hr)}</span>`;
+    if(l.fx) b+=`<span class="age-tag">${esc(l.fx)}</span>`;
+    if(!b)   b='—';
+    return`<tr>
+      <td data-label="${lbl1}">${a}</td>
+      <td data-label="${lbl2}">${b}</td>
+      <td data-label="Valor">${esc(l.vl)}</td>
+    </tr>`;
+  }).join('');
+  const wa=(D.meta.wa||'').replace(/'/g,'%27');
+  const ex=(D.meta.exp||'').replace(/'/g,'%27');
+  return`
+  <div class="card" id="${esc(c.id)}" style="animation-delay:${i*.05}s">
+    <div class="card-header">
+      <div class="sport-name">${esc(c.emoji)} ${esc(c.nome)}</div>
+      <div class="sport-days">${esc(c.dias)}</div>${v}
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>${lbl1}</th><th>${lbl2}</th><th>Valor</th></tr></thead>
+      <tbody>${rs}</tbody>
+    </table></div>
+    <div class="card-footer">
+      <button type="button" class="btn-wa"  onclick="openLink('${wa}')">${WASVG} Saiba mais pelo WhatsApp</button>
+      <button type="button" class="btn-exp" onclick="openLink('${ex}')">🎓 Agendar Aula Experimental</button>
+    </div>
+  </div>`;
+}
+
+function rCards(){
+  const ativos=D.cursos.filter(c=>c.ativo!==false);
+  document.getElementById('mainGrid').innerHTML=ativos.length
+    ? ativos.map((c,i)=>mkCard(c,i)).join('')
+    : '<div style="grid-column:1/-1;text-align:center;padding:60px 16px;color:#888">Nenhuma modalidade ativa no momento.</div>';
+}
+
+function rFtr(){
+  const{mes:m,ano:a}=D.meta;
+  const v=(m||a)?` | ${esc(m)}${m&&a?'/':''}${esc(a)}`:'';
+  document.getElementById('appFooter').innerHTML=`<strong>SESI</strong> – Serviço Social da Indústria${v} &nbsp;|&nbsp; Informações sujeitas a alteração sem aviso prévio.`;
+}
+
+/* ── AUTH ─────────────────────────────────────────────────── */
+function handleTrig(){logged?showPanel():showLogin()}
+function showLogin(){
+  document.getElementById('loginOv').classList.remove('hidden');
+  document.getElementById('lpwd').value='';
+  document.getElementById('lerr').classList.add('hidden');
+  setTimeout(()=>document.getElementById('lpwd').focus(),80);
+}
+function hideLogin(){document.getElementById('loginOv').classList.add('hidden')}
+function doLogin(){
+  if(document.getElementById('lpwd').value===getPw()){
+    logged=true;hideLogin();showPanel();
+  }else{
+    document.getElementById('lerr').classList.remove('hidden');
+    document.getElementById('lpwd').select();
+  }
+}
+function doLogout(){
+  logged=false;
+  document.getElementById('admPanel').classList.add('hidden');
+  document.getElementById('backBtn').classList.add('hidden');
+  document.getElementById('admTrig').classList.remove('hidden');
+}
+function goPublic(){
+  document.getElementById('admPanel').classList.add('hidden');
+  document.getElementById('backBtn').classList.remove('hidden');
+  document.getElementById('admTrig').classList.add('hidden');
+}
+function showPanel(){
+  document.getElementById('admPanel').classList.remove('hidden');
+  document.getElementById('backBtn').classList.add('hidden');
+  document.getElementById('admTrig').classList.remove('hidden');
+  tabHistory=['cfg'];
+  swTab('cfg',false);
+  loadCfg();rList();
+}
+
+/* ── TABS COM HISTÓRICO ───────────────────────────────────── */
+const TAB_LABELS={cfg:'⚙️ Configurações',cursos:'🏅 Modalidades',senha:'🔐 Alterar Senha',bkp:'💾 Backup'};
+let tabHistory=['cfg'];   // pilha de abas visitadas
+
+function swTab(t,addHistory=true){
+  if(addHistory){
+    const cur=tabHistory[tabHistory.length-1];
+    if(cur!==t) tabHistory.push(t);
+  }
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('hidden',p.id!=='tab-'+t));
+  updBreadcrumb();
+}
+
+function backTab(){
+  if(tabHistory.length<=1) return;
+  tabHistory.pop();                                 // remove aba atual
+  const prev=tabHistory[tabHistory.length-1];
+  swTab(prev,false);                                // navega sem empilhar
+}
+
+function updBreadcrumb(){
+  const bar=document.getElementById('backBar');
+  const bc=document.getElementById('breadcrumb');
+  if(tabHistory.length<=1){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  bc.innerHTML=tabHistory.map((t,i)=>{
+    const isCur=i===tabHistory.length-1;
+    const lbl=TAB_LABELS[t]||t;
+    if(isCur) return`<span class="crumb cur">${lbl}</span>`;
+    return`<span class="crumb" onclick="jumpTab(${i})">${lbl}</span><span class="sep">›</span>`;
+  }).join('');
+}
+
+function jumpTab(idx){
+  // Salta para uma aba anterior do histórico pelo índice
+  tabHistory=tabHistory.slice(0,idx+1);
+  const t=tabHistory[idx];
+  swTab(t,false);
+}
+
+/* ── SETTINGS ─────────────────────────────────────────────── */
+function loadCfg(){
+  const m=D.meta;
+  document.getElementById('cfg-mes').value=m.mes||'';
+  document.getElementById('cfg-ano').value=m.ano||'';
+  document.getElementById('cfg-wa').value=m.wa||'';
+  document.getElementById('cfg-form').value=m.exp||'';
+}
+function saveCfg(){
+  D.meta.mes=document.getElementById('cfg-mes').value;
+  D.meta.ano=document.getElementById('cfg-ano').value.trim();
+  D.meta.wa=document.getElementById('cfg-wa').value.trim();
+  D.meta.exp=document.getElementById('cfg-form').value.trim();
+  save();renderAll();toast('✅ Configurações salvas!');
+}
+function resetDefault(){
+  if(!confirm('Redefinir TODOS os dados para o padrão? Os dados atuais serão perdidos.'))return;
+  D=JSON.parse(JSON.stringify(DD));save();loadCfg();rList();renderAll();
+  toast('🔄 Dados redefinidos para o padrão.');
+}
+
+/* ── COURSE LIST ──────────────────────────────────────────── */
+function rList(){
+  const el=document.getElementById('clist');
+  if(!D.cursos.length){
+    el.innerHTML='<p style="color:#888;padding:20px;text-align:center">Nenhuma modalidade. Clique em "+ Nova Modalidade".</p>';
+    return;
+  }
+  const total=D.cursos.length;
+  const ativos=D.cursos.filter(c=>c.ativo!==false).length;
+  el.innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 4px 12px;flex-wrap:wrap;gap:8px">
+      <span style="font-size:.78rem;color:#666">Total: <strong>${total}</strong> modalidade(s) &nbsp;·&nbsp; <span style="color:#059669;font-weight:700">${ativos} ativa(s)</span> &nbsp;·&nbsp; <span style="color:#dc2626;font-weight:700">${total-ativos} desabilitada(s)</span></span>
+    </div>`+
+  D.cursos.map((c,i)=>{
+    const ativo=c.ativo!==false;
+    const vi=c.ini?` · Início: ${fd(c.ini)}`:'';
+    const vf=c.fim?` · Fim: ${fd(c.fim)}`:'';
+    const statusBadge=ativo
+      ? `<span class="acc-status on">● Ativa</span>`
+      : `<span class="acc-status off">● Desabilitada</span>`;
+    const toggleBtn=ativo
+      ? `<button class="bsm bs-tof" onclick="toggleAtivo(${i})" title="Desabilitar esta modalidade">🚫 Desativar</button>`
+      : `<button class="bsm bs-ton" onclick="toggleAtivo(${i})" title="Reativar esta modalidade">✅ Ativar</button>`;
+    return`
+    <div class="acc${ativo?'':' off'}" id="acc-${i}">
+      <div class="aci">
+        <span class="ace">${esc(c.emoji)}</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            <span class="acn">${esc(c.nome)}</span>
+            ${statusBadge}
+          </div>
+          <div class="acm">${esc(c.dias)} · ${c.linhas.length} horário(s)${vi}${vf}</div>
+        </div>
+      </div>
+      <div class="aca">
+        <button class="bsm bs-s" onclick="openEdit(${i})">✏️ Editar</button>
+        ${toggleBtn}
+        <button class="bsm bs-g" onclick="mv(${i},-1)" title="Mover para cima">↑</button>
+        <button class="bsm bs-g" onclick="mv(${i},1)"  title="Mover para baixo">↓</button>
+        <button class="bsm bs-g" onclick="showDelConfirm(${i},this)" title="Excluir permanentemente">🗑</button>
+      </div>
+      <div class="del-confirm" id="del-${i}">
+        <p>⚠️ Excluir permanentemente "${esc(c.nome)}"? Esta ação não pode ser desfeita e todos os dados serão perdidos.</p>
+        <div class="del-btns">
+          <button class="bsm bs-d" onclick="del(${i})">Sim, excluir</button>
+          <button class="bsm bs-g" onclick="hideDelConfirm(${i})">Cancelar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function mv(i,d){const j=i+d;if(j<0||j>=D.cursos.length)return;[D.cursos[i],D.cursos[j]]=[D.cursos[j],D.cursos[i]];save();rList();renderAll()}
+function del(i){
+  D.cursos.splice(i,1);
+  save();rList();renderAll();
+  toast('🗑 Modalidade excluída permanentemente.');
+}
+function toggleAtivo(i){
+  const c=D.cursos[i];
+  const novoEstado=c.ativo===false;
+  c.ativo=novoEstado;
+  save();rList();renderAll();
+  toast(novoEstado?`✅ "${c.nome}" reativada na tabela.`:`🚫 "${c.nome}" desabilitada (dados preservados).`);
+}
+function showDelConfirm(i,btn){
+  // Fechar outros confirmations abertos
+  document.querySelectorAll('.del-confirm.show').forEach(el=>{
+    if(el.id!=='del-'+i)el.classList.remove('show');
+  });
+  document.getElementById('del-'+i).classList.toggle('show');
+}
+function hideDelConfirm(i){
+  document.getElementById('del-'+i).classList.remove('show');
+}
+
+/* ── COURSE EDITOR ────────────────────────────────────────── */
+const PO=[{v:'',l:'Sem turno / Outro'},{v:'manha',l:'Manhã'},{v:'tarde',l:'Tarde'},{v:'noite',l:'Noite'},{v:'fds',l:'Final de Semana'}];
+const PL={manha:'Manhã',tarde:'Tarde',noite:'Noite',fds:'Final de Semana','':''};
+
+function openNew(){
+  document.getElementById('ceTitle').textContent='Nova Modalidade';
+  document.getElementById('ce-idx').value='-1';
+  ['ce-nome','ce-emoji','ce-dias','ce-nav','ce-ini','ce-fim'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ce-c1').value='Turno';
+  document.getElementById('ce-c2').value='Horário / Faixa';
+  rows=[{p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:''}];
+  rRows();document.getElementById('ceOv').classList.remove('hidden');
+}
+function openEdit(i){
+  const c=D.cursos[i];
+  document.getElementById('ceTitle').textContent='Editar: '+c.nome;
+  document.getElementById('ce-idx').value=i;
+  document.getElementById('ce-nome').value=c.nome;
+  document.getElementById('ce-emoji').value=c.emoji||'';
+  document.getElementById('ce-dias').value=c.dias||'';
+  document.getElementById('ce-nav').value=c.nav||'';
+  document.getElementById('ce-ini').value=c.ini||'';
+  document.getElementById('ce-fim').value=c.fim||'';
+  document.getElementById('ce-c1').value=c.c1||'Turno';
+  document.getElementById('ce-c2').value=c.c2||'Horário / Faixa';
+  rows=c.linhas.map(l=>({...l}));
+  rRows();document.getElementById('ceOv').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('ceOv').classList.add('hidden')}
+
+function rRows(){
+  const ct=document.getElementById('rowsCt');
+  if(!rows.length){ct.innerHTML='<p style="color:#888;font-size:.82rem;padding:12px">Nenhum horário.</p>';return}
+  ct.innerHTML=rows.map((r,i)=>{
+    const opts=PO.map(o=>`<option value="${o.v}"${r.p===o.v?' selected':''}>${o.l}</option>`).join('');
+    return`<div class="re">
+      <div class="re-hdr"><span class="re-num">HORÁRIO #${i+1}</span><button onclick="rmRow(${i})" class="re-del">✕ Remover</button></div>
+      <div class="re-grid">
+        <div class="fg"><label>Turno / Período</label><select onchange="chP(${i},this.value)">${opts}</select></div>
+        <div class="fg"><label>Label do Turno</label><input type="text" value="${esc(r.pl)}" oninput="rs(${i},'pl',this.value)" placeholder="Manhã / Tarde..." /></div>
+        <div class="fg"><label>Frequência</label><input type="text" value="${esc(r.fr)}" oninput="rs(${i},'fr',this.value)" placeholder="3× Tarde..." /></div>
+        <div class="fg"><label>Texto Extra (col.1)</label><input type="text" value="${esc(r.ex)}" oninput="rs(${i},'ex',this.value)" placeholder="Alunos Matriculados..." /></div>
+        <div class="fg"><label>Horário / Duração</label><input type="text" value="${esc(r.hr)}" oninput="rs(${i},'hr',this.value)" placeholder="17h às 18h" /></div>
+        <div class="fg"><label>Faixa Etária / Grupo</label><input type="text" value="${esc(r.fx)}" oninput="rs(${i},'fx',this.value)" placeholder="6 a 8 anos..." /></div>
+        <div class="fg"><label>Valor Mensal (R$)</label><input type="text" value="${esc(r.vl)}" oninput="rs(${i},'vl',this.value)" placeholder="R$ 190,00" /></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function rs(i,f,v){rows[i][f]=v}
+function chP(i,v){rows[i].p=v;rows[i].pl=PL[v]||'';rRows()}
+function addRow(){rows.push({p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:''});rRows();document.getElementById('rowsCt').lastElementChild?.scrollIntoView({behavior:'smooth',block:'end'})}
+function rmRow(i){if(rows.length===1&&!confirm('Remover o único horário?'))return;rows.splice(i,1);rRows()}
+
+function saveCourse(){
+  const nome=document.getElementById('ce-nome').value.trim();
+  if(!nome){alert('Informe o nome da modalidade.');return}
+  const idx=parseInt(document.getElementById('ce-idx').value);
+  function gid(n){return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'').substring(0,24)+'-'+Date.now().toString(36)}
+  const c={
+    id:idx>=0?D.cursos[idx].id:gid(nome),
+    nome,emoji:document.getElementById('ce-emoji').value.trim()||'🏅',
+    dias:document.getElementById('ce-dias').value.trim(),
+    nav:document.getElementById('ce-nav').value.trim(),
+    ini:document.getElementById('ce-ini').value,
+    fim:document.getElementById('ce-fim').value,
+    c1:document.getElementById('ce-c1').value.trim()||'Turno',
+    c2:document.getElementById('ce-c2').value.trim()||'Horário / Faixa',
+    linhas:rows.map(r=>({...r}))
+  };
+  if(idx>=0)D.cursos[idx]=c;else D.cursos.push(c);
+  save();rList();renderAll();closeModal();
+  toast(idx>=0?'✅ Modalidade atualizada!':'✅ Nova modalidade adicionada!');
+}
+
+/* ── SENHA ────────────────────────────────────────────────── */
+function alterSenha(){
+  const at=document.getElementById('s-at').value;
+  const nv=document.getElementById('s-nv').value;
+  const cf=document.getElementById('s-cf').value;
+  if(at!==getPw()){smsg('❌ Senha atual incorreta.','err');return}
+  if(nv.length<6){smsg('❌ Mínimo 6 caracteres.','err');return}
+  if(nv!==cf){smsg('❌ As senhas não coincidem.','err');return}
+  setPw(nv);['s-at','s-nv','s-cf'].forEach(id=>document.getElementById(id).value='');
+  smsg('✅ Senha alterada com sucesso!','ok');
+}
+function smsg(t,tp){const el=document.getElementById('smsg-s');el.textContent=t;el.className='smsg '+tp;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),3500)}
+
+/* ── BACKUP ───────────────────────────────────────────────── */
+function exportar(){
+  const d=new Date(),fn=`sesi-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('📥 Backup exportado: '+fn);
+}
+function importar(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      const nd=JSON.parse(ev.target.result);
+      if(!nd.meta||!Array.isArray(nd.cursos))throw new Error();
+      if(!confirm(`Importar backup com ${nd.cursos.length} modalidade(s)?\nOs dados atuais serão substituídos.`))return;
+      D=nd;save();loadCfg();rList();renderAll();toast('✅ Dados importados!');
+    }catch(_){alert('Arquivo de backup inválido ou corrompido.')}
+    inp.value='';
+  };
+  rd.readAsText(f);
+}
+
+/* ── INIT ─────────────────────────────────────────────────── */
+document.getElementById('lpwd').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('loginOv').addEventListener('click',e=>{if(e.target===e.currentTarget)hideLogin()});
+// Fechar nav mobile ao clicar fora
+document.addEventListener('click',e=>{
+  const mob=document.getElementById('navMob');
+  if(mob&&!mob.contains(e.target))closeNavMob();
+});
+
+load();
+renderAll();
+</script>
+</body>
+</html>
