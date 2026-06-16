@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SESI – Tabela de Valores | Modalidades Esportivas</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ===== FIREBASE SDK (compat) ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{--bd:#003057;--bm:#0055a5;--ba:#009cde;--wh:#ffffff;--gl:#f4f7fb;--gm:#dde6f0;--tx:#1a2a3a}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,13 +25,13 @@ header h1 span{color:var(--ba)}
 header p{color:rgba(255,255,255,.7);margin-top:8px;font-size:.9rem;letter-spacing:.5px}
 .hvig{display:inline-block;background:rgba(255,255,255,.13);color:rgba(255,255,255,.88);font-size:.75rem;font-weight:600;padding:4px 14px;border-radius:12px;margin-top:10px;letter-spacing:.5px}
 
-/* ── NAV DESKTOP (pills) ─────────────────────────────────── */
+/* ── NAV DESKTOP ─────────────────────────────────────────── */
 .nav-strip{background:var(--bd);padding:12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
 .nav-strip::-webkit-scrollbar{display:none}
 .nav-pill{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12);padding:6px 14px;border-radius:20px;font-size:.76rem;font-weight:600;font-family:'Barlow',sans-serif;white-space:nowrap;transition:all .2s;cursor:pointer;letter-spacing:.5px;text-transform:uppercase}
 .nav-pill:hover,.nav-pill.active{background:var(--ba);color:#fff;border-color:var(--ba)}
 
-/* ── NAV MOBILE (acordeão) ───────────────────────────────── */
+/* ── NAV MOBILE ──────────────────────────────────────────── */
 .nav-mob{display:none;background:var(--bd);position:sticky;top:0;z-index:50}
 .nav-mob-toggle{width:100%;background:rgba(255,255,255,.06);border:none;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.8px}
 .nav-mob-toggle .ico{font-size:1rem}
@@ -82,59 +86,23 @@ td:last-child{text-align:right;font-weight:700;color:var(--bm);font-size:.9rem;w
 footer{text-align:center;padding:24px 16px;background:var(--bd);color:rgba(255,255,255,.5);font-size:.78rem;letter-spacing:.5px}
 footer strong{color:var(--ba)}
 
-/* ── MOBILE TABLE – CARD STACK ───────────────────────────── */
+/* ── MOBILE TABLE - CARD STACK ───────────────────────────── */
 @media(max-width:540px){
   .table-wrap{overflow-x:visible;padding:10px 12px;background:var(--gl)}
   table,tbody{display:block;width:100%}
   thead{display:none}
-  tbody tr{
-    display:block;background:var(--wh);
-    border:1px solid var(--gm);border-radius:10px;
-    margin-bottom:8px;padding:10px 12px;
-    box-shadow:0 1px 4px rgba(0,48,87,.06)
-  }
+  tbody tr{display:block;background:var(--wh);border:1px solid var(--gm);border-radius:10px;margin-bottom:8px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,48,87,.06)}
   tbody tr:last-child{margin-bottom:0;border:1px solid var(--gm)}
   tbody tr:hover{background:#f5faff}
-  td{
-    display:flex;align-items:flex-start;gap:8px;
-    padding:5px 0;border:none;
-    text-align:left!important;font-size:.82rem;
-  }
-  td::before{
-    content:attr(data-label);
-    font-size:.62rem;font-weight:700;text-transform:uppercase;
-    color:var(--bm);letter-spacing:.5px;
-    min-width:58px;flex-shrink:0;padding-top:3px;line-height:1.3
-  }
-  td:last-child{
-    margin-top:8px;background:var(--bm);
-    border-radius:7px;padding:7px 12px!important;
-    font-size:.94rem!important;font-weight:700!important;
-    color:#fff!important;white-space:normal!important;
-    justify-content:space-between;
-  }
+  td{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border:none;text-align:left!important;font-size:.82rem}
+  td::before{content:attr(data-label);font-size:.62rem;font-weight:700;text-transform:uppercase;color:var(--bm);letter-spacing:.5px;min-width:58px;flex-shrink:0;padding-top:3px;line-height:1.3}
+  td:last-child{margin-top:8px;background:var(--bm);border-radius:7px;padding:7px 12px!important;font-size:.94rem!important;font-weight:700!important;color:#fff!important;white-space:normal!important;justify-content:space-between}
   td:last-child::before{color:rgba(255,255,255,.75)}
 }
-
-/* ── RESPONSIVE GRID ─────────────────────────────────────── */
-@media(max-width:720px){
-  main{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px 12px 50px}
-}
-@media(max-width:480px){
-  main{grid-template-columns:1fr;gap:14px;padding:16px 10px 44px}
-  .sport-name{font-size:1.2rem}
-  .card-header{padding:13px 14px 11px}
-}
-
-/* ── SWITCH NAV: desktop ↔ mobile ────────────────────────── */
-@media(min-width:641px){
-  .nav-mob{display:none}
-  .nav-strip{display:flex}
-}
-@media(max-width:640px){
-  .nav-strip{display:none}
-  .nav-mob{display:block}
-}
+@media(max-width:720px){main{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px 12px 50px}}
+@media(max-width:480px){main{grid-template-columns:1fr;gap:14px;padding:16px 10px 44px}.sport-name{font-size:1.2rem}.card-header{padding:13px 14px 11px}}
+@media(min-width:641px){.nav-mob{display:none}.nav-strip{display:flex}}
+@media(max-width:640px){.nav-strip{display:none}.nav-mob{display:block}}
 
 /* ════════════════════════════════════════════════════════════
    ADMIN STYLES
@@ -144,7 +112,7 @@ footer strong{color:var(--ba)}
 .back-btn{position:fixed;bottom:20px;right:20px;background:var(--bm);color:#fff;border:none;padding:8px 16px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;z-index:200;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:all .2s}
 .back-btn:hover{background:var(--bd)}
 .overlay{position:fixed;inset:0;background:rgba(0,20,45,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
-.login-box{background:#fff;border-radius:16px;overflow:hidden;width:100%;max-width:380px;box-shadow:0 24px 64px rgba(0,0,0,.45);animation:fadeUp .3s ease}
+.login-box{background:#fff;border-radius:16px;overflow:hidden;width:100%;max-width:400px;box-shadow:0 24px 64px rgba(0,0,0,.45);animation:fadeUp .3s ease}
 .lhdr{background:linear-gradient(135deg,var(--bd),var(--bm));padding:32px 28px;text-align:center;color:#fff}
 .lhdr .lic{font-size:2.4rem;display:block;margin-bottom:10px}
 .lhdr h2{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
@@ -154,17 +122,25 @@ footer strong{color:var(--ba)}
 .linput{width:100%;padding:11px 14px;border:2px solid var(--gm);border-radius:8px;font-size:.95rem;font-family:'Barlow',sans-serif;transition:border-color .2s;margin-bottom:10px;color:var(--tx)}
 .linput:focus{outline:none;border-color:var(--ba)}
 .lerr{background:#fef2f2;color:#dc2626;font-size:.8rem;padding:8px 12px;border-radius:6px;margin-bottom:10px;font-weight:600}
+.lspin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 .adm-panel{position:fixed;inset:0;background:#f1f5f9;z-index:900;overflow-y:auto;display:flex;flex-direction:column}
 .adm-top{background:var(--bd);color:#fff;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-wrap:wrap;gap:8px}
 .adm-title{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.8px;text-transform:uppercase}
 .adm-badge{background:var(--ba);font-size:.62rem;padding:2px 8px;border-radius:10px;letter-spacing:1px}
-.adm-acts{display:flex;gap:8px;flex-wrap:wrap}
+.adm-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adm-whoami{font-size:.72rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px}
+.adm-whoami strong{color:#fff;font-weight:700}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;flex-shrink:0;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+.sync-dot.off{background:#f59e0b;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
 .adm-tabs{background:#fff;border-bottom:2px solid var(--gm);display:flex;padding:0 24px;overflow-x:auto;scrollbar-width:none;align-items:stretch}
 .adm-tabs::-webkit-scrollbar{display:none}
 .tab-btn{padding:13px 18px;font-size:.83rem;font-weight:600;background:none;border:none;cursor:pointer;color:#777;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;font-family:'Barlow',sans-serif;white-space:nowrap}
 .tab-btn:hover{color:var(--bm)}
 .tab-btn.active{color:var(--bm);border-bottom-color:var(--ba)}
-/* Breadcrumb / Voltar */
 .tab-back-bar{background:#f8fafc;border-bottom:1px solid var(--gm);padding:7px 24px;display:flex;align-items:center;gap:10px;min-height:38px}
 .tab-back-bar.hidden{display:none!important}
 .tab-back-btn{appearance:none;background:none;border:none;color:var(--bm);font-family:'Barlow',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;transition:all .15s}
@@ -175,6 +151,7 @@ footer strong{color:var(--ba)}
 .crumb.cur{color:var(--bm);font-weight:700;cursor:default}
 .crumb.cur:hover{background:none}
 .sep{color:#cbd5e1;font-size:.65rem;user-select:none}
+
 .adm-body{flex:1;padding:24px;max-width:960px;width:100%;margin:0 auto}
 .asec{background:#fff;border-radius:12px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid #e5edf5}
 .asec h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;color:var(--bd);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gm);letter-spacing:.5px}
@@ -182,23 +159,22 @@ footer strong{color:var(--ba)}
 .asec-hdr h3{margin:0;padding:0;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;text-transform:uppercase;color:var(--bd)}
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:.73rem;font-weight:700;color:#555;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
-.fg input[type="text"],.fg input[type="url"],.fg input[type="password"],.fg input[type="date"],.fg select{width:100%;padding:9px 12px;border:2px solid var(--gm);border-radius:8px;font-size:.9rem;font-family:'Barlow',sans-serif;color:var(--tx);transition:border-color .2s;background:#fff}
+.fg input[type="text"],.fg input[type="url"],.fg input[type="email"],.fg input[type="password"],.fg input[type="date"],.fg select{width:100%;padding:9px 12px;border:2px solid var(--gm);border-radius:8px;font-size:.9rem;font-family:'Barlow',sans-serif;color:var(--tx);transition:border-color .2s;background:#fff}
 .fg input:focus,.fg select:focus{outline:none;border-color:var(--ba)}
 .fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fg3{display:grid;grid-template-columns:1fr 1fr 88px;gap:14px;align-items:start}
 .cs2{grid-column:span 2}
 .clist{display:flex;flex-direction:column;gap:10px}
 .acc{background:#fff;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e5edf5;gap:14px;flex-wrap:wrap}
+.acc.off{background:#f8fafc;border-color:#e2e8f0}
+.acc.off .acn{color:#94a3b8;text-decoration:line-through}
+.acc.off .acm{color:#b0bec5}
+.acc.off .ace{filter:grayscale(1);opacity:.5}
 .aci{display:flex;align-items:center;gap:14px;flex:1;min-width:180px}
 .ace{font-size:1.75rem;flex-shrink:0}
 .acn{font-weight:700;font-size:.93rem;color:var(--bd)}
 .acm{font-size:.75rem;color:#888;margin-top:2px}
 .aca{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-/* Status ativo/inativo no admin */
-.acc.off{background:#f8fafc;border-color:#e2e8f0}
-.acc.off .acn{color:#94a3b8;text-decoration:line-through}
-.acc.off .acm{color:#b0bec5}
-.acc.off .ace{filter:grayscale(1);opacity:.5}
 .acc-status{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.4px;text-transform:uppercase;flex-shrink:0}
 .acc-status.on{background:#d1fae5;color:#065f46}
 .acc-status.off{background:#fee2e2;color:#991b1b}
@@ -208,6 +184,7 @@ footer strong{color:var(--ba)}
 .del-confirm.show{display:block}
 .del-confirm p{margin-bottom:8px;font-weight:600}
 .del-confirm .del-btns{display:flex;gap:6px}
+
 .ce-modal{background:#fff;border-radius:16px;width:100%;max-width:750px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 28px 72px rgba(0,0,0,.45);animation:fadeUp .3s ease}
 .ce-hdr{background:var(--bd);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;color:#fff;flex-shrink:0}
 .ce-hdr h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.5px}
@@ -219,6 +196,8 @@ footer strong{color:var(--ba)}
 .rows-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .rows-lbl{font-size:.8rem;font-weight:700;text-transform:uppercase;color:var(--bd);letter-spacing:.5px}
 .re{border:1px solid #e5edf5;border-radius:8px;margin-bottom:10px;overflow:hidden;background:#fafcff}
+.re.off{background:#f8fafc;border:1px dashed #cbd5e1;opacity:.72}
+.re.off .re-hdr{background:#f1f5f9}
 .re-hdr{background:#e8f2fb;padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
 .re-num{font-size:.72rem;font-weight:700;color:var(--bm);letter-spacing:.5px}
 .re-del{background:none;border:none;color:#dc2626;cursor:pointer;font-size:.75rem;padding:2px 7px;border-radius:4px;font-weight:700;transition:all .15s}
@@ -228,6 +207,7 @@ footer strong{color:var(--ba)}
 .re-grid .fg label{font-size:.67rem}
 .btnp{appearance:none;background:var(--bm);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:background .2s}
 .btnp:hover{background:var(--bd)}
+.btnp:disabled{opacity:.6;cursor:not-allowed}
 .btno{appearance:none;background:transparent;color:var(--bm);border:2px solid var(--bm);padding:9px 20px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .2s}
 .btno:hover{background:var(--bm);color:#fff}
 .bsm{appearance:none;padding:6px 12px;border-radius:6px;font-size:.75rem;font-weight:700;font-family:'Barlow',sans-serif;cursor:pointer;transition:all .15s;border:none}
@@ -240,8 +220,35 @@ footer strong{color:var(--ba)}
 .smsg.ok{background:#d1fae5;color:#059669}
 .info-text{font-size:.82rem;color:#666;margin-bottom:14px;line-height:1.5}
 code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-size:.85rem}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bd);color:#fff;padding:11px 24px;border-radius:24px;font-size:.88rem;font-weight:600;z-index:2000;pointer-events:none;transition:transform .3s ease;box-shadow:0 4px 16px rgba(0,0,0,.28);white-space:nowrap}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bd);color:#fff;padding:11px 24px;border-radius:24px;font-size:.88rem;font-weight:600;z-index:2000;pointer-events:none;transition:transform .3s ease;box-shadow:0 4px 16px rgba(0,0,0,.28);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 #toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── ADMIN LIST (gerenciamento de usuários) ──────────────── */
+.adm-item{background:#fff;border-radius:10px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e5edf5;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.adm-item .aii{display:flex;align-items:center;gap:10px;min-width:180px}
+.adm-avatar{width:34px;height:34px;border-radius:50%;background:var(--bm);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;text-transform:uppercase}
+.adm-email{font-weight:700;font-size:.85rem;color:var(--bd)}
+.adm-meta{font-size:.7rem;color:#999;margin-top:2px}
+.adm-you{background:#e8f2fb;color:var(--bm);font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:8px;letter-spacing:.5px;text-transform:uppercase;margin-left:6px}
+
+/* ── SETUP SCREEN (config não preenchida) ────────────────── */
+.setup-wrap{position:fixed;inset:0;background:var(--gl);z-index:5000;overflow-y:auto;padding:24px 16px;display:flex;justify-content:center}
+.setup-card{background:#fff;border-radius:16px;max-width:760px;width:100%;box-shadow:0 8px 32px rgba(0,48,87,.1);overflow:hidden;margin:20px 0}
+.setup-hdr{background:linear-gradient(135deg,var(--bd),var(--bm));padding:32px;color:#fff;text-align:center}
+.setup-hdr h1{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.setup-hdr p{color:rgba(255,255,255,.7);margin-top:8px;font-size:.9rem}
+.setup-body{padding:28px 32px}
+.setup-step{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+.setup-num{background:var(--ba);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Barlow Condensed',sans-serif;flex-shrink:0;font-size:.95rem}
+.setup-step h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;color:var(--bd);margin-bottom:5px;font-size:.95rem;letter-spacing:.4px}
+.setup-step p{font-size:.85rem;color:#555;line-height:1.6}
+.setup-step a{color:var(--bm);font-weight:700;text-decoration:none}
+.setup-step a:hover{text-decoration:underline}
+.setup-code{background:#0f1b2e;color:#9cdcfe;padding:14px 16px;border-radius:8px;font-family:monospace;font-size:.78rem;line-height:1.7;overflow-x:auto;white-space:pre;margin-top:8px}
+.setup-code .k{color:#79b8ff}
+.setup-code .s{color:#ffab70}
+.setup-footer{padding:20px 32px;background:var(--gl);border-top:1px solid var(--gm);text-align:center}
+
 @media(max-width:600px){
   .fg2,.fg3{grid-template-columns:1fr}
   .cs2{grid-column:span 1}
@@ -251,18 +258,93 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
   .asec{padding:16px}
   .ce-body{padding:14px 16px}
   .ce-foot{padding:12px 16px}
+  .setup-body{padding:20px}
+  .setup-hdr{padding:24px}
 }
 </style>
 </head>
 <body>
 
-<!-- PUBLIC VIEW -->
+<!-- ════════════════ TELA DE CONFIGURAÇÃO (1ª execução) ════════════════ -->
+<div id="setupOv" class="setup-wrap hidden">
+  <div class="setup-card">
+    <div class="setup-hdr">
+      <h1>🔥 Configuração do Firebase</h1>
+      <p>Conclua estes passos para ativar múltiplos administradores e sincronização em nuvem</p>
+    </div>
+    <div class="setup-body">
+      <div class="setup-step">
+        <div class="setup-num">1</div>
+        <div>
+          <h4>Crie um projeto no Firebase</h4>
+          <p>Acesse <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a>, clique em "Adicionar projeto" e siga as instruções (gratuito).</p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="setup-num">2</div>
+        <div>
+          <h4>Ative o Authentication</h4>
+          <p>No menu lateral, vá em <strong>Build → Authentication → Get started</strong> e habilite o provedor <strong>"E-mail/senha"</strong>.</p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="setup-num">3</div>
+        <div>
+          <h4>Crie o banco Firestore</h4>
+          <p>Vá em <strong>Build → Firestore Database → Create database</strong>. Escolha "Iniciar em modo de produção" e a região mais próxima (ex: <code>southamerica-east1</code>).</p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="setup-num">4</div>
+        <div>
+          <h4>Configure as regras de segurança do Firestore</h4>
+          <p>Na aba "Regras", cole o conteúdo abaixo e publique:</p>
+          <div class="setup-code">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sesi_tabela/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /sesi_admins/{doc} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</div>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="setup-num">5</div>
+        <div>
+          <h4>Crie o primeiro administrador</h4>
+          <p>Em <strong>Authentication → Users → Add user</strong>, cadastre seu e-mail e uma senha. Este será o primeiro acesso ao painel.</p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="setup-num">6</div>
+        <div>
+          <h4>Copie as credenciais do projeto</h4>
+          <p>Em <strong>Configurações do projeto (⚙️) → Geral → Seus aplicativos → "&lt;/&gt;" (Web)</strong>, registre um app e copie o objeto <code>firebaseConfig</code>. Cole-o no início do arquivo HTML, substituindo o objeto <code>firebaseConfig</code> de exemplo (procure por <code>SUA_API_KEY_AQUI</code>).</p>
+          <div class="setup-code"><span class="k">const</span> firebaseConfig = {
+  <span class="k">apiKey</span>: <span class="s">"SUA_API_KEY_AQUI"</span>,
+  <span class="k">authDomain</span>: <span class="s">"seu-projeto.firebaseapp.com"</span>,
+  <span class="k">projectId</span>: <span class="s">"seu-projeto"</span>,
+  <span class="k">storageBucket</span>: <span class="s">"seu-projeto.appspot.com"</span>,
+  <span class="k">messagingSenderId</span>: <span class="s">"000000000000"</span>,
+  <span class="k">appId</span>: <span class="s">"1:000000000000:web:xxxxxxxxxxxx"</span>
+};</div>
+        </div>
+      </div>
+    </div>
+    <div class="setup-footer">
+      <button class="btnp" onclick="location.reload()">🔄 Já configurei — Recarregar página</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ VISÃO PÚBLICA ════════════════ -->
 <header id="appHeader"></header>
-
-<!-- NAV DESKTOP -->
 <nav class="nav-strip" id="navStrip"></nav>
-
-<!-- NAV MOBILE -->
 <div class="nav-mob" id="navMob">
   <button class="nav-mob-toggle" id="navToggle" onclick="toggleNav()">
     <span class="ico">☰</span>
@@ -272,15 +354,13 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
   </button>
   <div id="navMobList" class="nav-mob-list hidden"></div>
 </div>
-
 <main id="mainGrid"></main>
 <footer id="appFooter"></footer>
 
-<!-- Botões flutuantes -->
 <button id="admTrig" class="adm-trig" title="Acesso Administrativo" onclick="handleTrig()">⚙</button>
 <button id="backBtn" class="back-btn hidden" onclick="showPanel()">⚙ Painel Admin</button>
 
-<!-- LOGIN -->
+<!-- ════════════════ LOGIN ════════════════ -->
 <div id="loginOv" class="overlay hidden">
   <div class="login-box">
     <div class="lhdr">
@@ -289,20 +369,23 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
       <p>SESI – Gestão de Conteúdo</p>
     </div>
     <div class="lbdy">
-      <label for="lpwd">Senha de Administrador</label>
-      <input type="password" id="lpwd" class="linput" placeholder="••••••••" />
-      <div id="lerr" class="lerr hidden">Senha incorreta. Tente novamente.</div>
-      <button onclick="doLogin()" class="btnp" style="width:100%;margin-bottom:8px">Entrar</button>
+      <label for="lemail">E-mail</label>
+      <input type="email" id="lemail" class="linput" placeholder="seuemail@exemplo.com" autocomplete="username" />
+      <label for="lpwd">Senha</label>
+      <input type="password" id="lpwd" class="linput" placeholder="••••••••" autocomplete="current-password" />
+      <div id="lerr" class="lerr hidden"></div>
+      <button onclick="doLogin()" id="loginBtn" class="btnp" style="width:100%;margin-bottom:8px">Entrar</button>
       <button onclick="hideLogin()" class="btno" style="width:100%">Cancelar</button>
     </div>
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
+<!-- ════════════════ PAINEL ADMIN ════════════════ -->
 <div id="admPanel" class="adm-panel hidden">
   <div class="adm-top">
     <div class="adm-title">⚙ Painel Administrativo <span class="adm-badge">SESI</span></div>
     <div class="adm-acts">
+      <span class="adm-whoami"><span class="sync-dot" id="syncDot"></span> <strong id="admEmail">—</strong></span>
       <button onclick="goPublic()" class="bsm bs-s">👁 Ver Tabela</button>
       <button onclick="doLogout()" class="bsm bs-d">Sair</button>
     </div>
@@ -310,10 +393,10 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
   <div class="adm-tabs">
     <button class="tab-btn active" data-tab="cfg"    onclick="swTab('cfg')">⚙️ Configurações</button>
     <button class="tab-btn"        data-tab="cursos" onclick="swTab('cursos')">🏅 Modalidades</button>
-    <button class="tab-btn"        data-tab="senha"  onclick="swTab('senha')">🔐 Alterar Senha</button>
+    <button class="tab-btn"        data-tab="admins" onclick="swTab('admins')">👥 Administradores</button>
+    <button class="tab-btn"        data-tab="senha"  onclick="swTab('senha')">🔐 Minha Senha</button>
     <button class="tab-btn"        data-tab="bkp"    onclick="swTab('bkp')">💾 Backup</button>
   </div>
-  <!-- Breadcrumb / Voltar -->
   <div class="tab-back-bar hidden" id="backBar">
     <button class="tab-back-btn" onclick="backTab()">← Voltar</button>
     <div class="tab-breadcrumb" id="breadcrumb"></div>
@@ -362,11 +445,30 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
       <div id="clist" class="clist"></div>
     </div>
 
-    <!-- SENHA -->
+    <!-- ADMINISTRADORES -->
+    <div id="tab-admins" class="tab-pane hidden">
+      <div class="asec">
+        <h3>➕ Adicionar Administrador</h3>
+        <p class="info-text">Cadastre o e-mail e uma senha provisória para o novo administrador. Ele poderá alterá-la depois em "Minha Senha".</p>
+        <div id="smsg-adm" class="smsg hidden"></div>
+        <div class="fg2">
+          <div class="fg"><label>E-mail do novo administrador</label><input type="email" id="adm-email" placeholder="nome@exemplo.com" /></div>
+          <div class="fg"><label>Senha provisória (mín. 6 caracteres)</label><input type="password" id="adm-pwd" placeholder="••••••••" /></div>
+        </div>
+        <button onclick="addAdmin()" id="addAdmBtn" class="btnp">➕ Cadastrar Administrador</button>
+      </div>
+      <div class="asec">
+        <div class="asec-hdr" style="margin-bottom:14px"><h3 style="margin:0;padding:0;border:none">👥 Administradores Cadastrados</h3></div>
+        <p class="info-text">Esta lista é apenas informativa (armazenada no Firestore). Para <strong>remover totalmente o acesso</strong> de um administrador, exclua o usuário em <strong>Firebase Console → Authentication → Users</strong>.</p>
+        <div id="admList"></div>
+      </div>
+    </div>
+
+    <!-- MINHA SENHA -->
     <div id="tab-senha" class="tab-pane hidden">
       <div class="asec" style="max-width:420px">
-        <h3>🔐 Alterar Senha Administrativa</h3>
-        <p class="info-text">Senha padrão inicial: <code>sesi2025</code></p>
+        <h3>🔐 Alterar Minha Senha</h3>
+        <p class="info-text">Por segurança, é necessário informar a senha atual.</p>
         <div id="smsg-s" class="smsg hidden"></div>
         <div class="fg"><label>Senha Atual</label><input type="password" id="s-at" /></div>
         <div class="fg"><label>Nova Senha (mínimo 6 caracteres)</label><input type="password" id="s-nv" /></div>
@@ -379,12 +481,12 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
     <div id="tab-bkp" class="tab-pane hidden">
       <div class="asec">
         <h3>📥 Exportar Backup</h3>
-        <p class="info-text">Baixe um arquivo JSON com todas as modalidades, horários e configurações.</p>
+        <p class="info-text">Baixe um arquivo JSON com todas as modalidades, horários e configurações atuais (dados em nuvem).</p>
         <button onclick="exportar()" class="btnp">📥 Baixar Backup (JSON)</button>
       </div>
       <div class="asec">
         <h3>📤 Importar Dados</h3>
-        <p class="info-text">Restaure a partir de um backup. <strong>Os dados atuais serão substituídos.</strong></p>
+        <p class="info-text">Restaure a partir de um backup. <strong>Os dados na nuvem serão substituídos para TODOS os usuários.</strong></p>
         <label class="btnp" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px">
           📤 Selecionar Arquivo
           <input type="file" accept=".json" onchange="importar(this)" style="display:none">
@@ -395,7 +497,7 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
   </div>
 </div>
 
-<!-- EDITOR DE MODALIDADE -->
+<!-- ════════════════ EDITOR DE MODALIDADE ════════════════ -->
 <div id="ceOv" class="overlay hidden" style="z-index:1100">
   <div class="ce-modal">
     <div class="ce-hdr">
@@ -438,8 +540,21 @@ code{background:#e8f2fb;color:var(--bm);padding:2px 6px;border-radius:4px;font-s
 <div id="toast"></div>
 
 <script>
-const SK='sesi_tab_v4',PK='sesi_pw_v4',DP='sesi2025';
-let D=null,logged=false,rows=[];
+/* ═══════════════════════════════════════════════════════════
+   🔥 CONFIGURAÇÃO DO FIREBASE
+   Substitua os valores abaixo pelas credenciais do SEU projeto
+   (Firebase Console → Configurações do projeto → Seus apps)
+   ═══════════════════════════════════════════════════════════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCZGjF0ZtF02ZK90IRkm4cbYOB9BKbY6zA",
+  authDomain: "sesi-modalidades.firebaseapp.com",
+  projectId: "sesi-modalidades",
+  storageBucket: "sesi-modalidades.firebasestorage.app",
+  messagingSenderId: "164424573753",
+  appId: "1:164424573753:web:f4842189e9f7487bfe7ee8"
+};
+
+let D=null, logged=false, rows=[], db=null, currentUser=null;
 
 /* ── DADOS PADRÃO ─────────────────────────────────────────── */
 const DD={
@@ -505,17 +620,25 @@ const DD={
   ]
 };
 
-/* ── STORAGE ──────────────────────────────────────────────── */
-function load(){try{const r=localStorage.getItem(SK);D=r?JSON.parse(r):JSON.parse(JSON.stringify(DD))}catch(_){D=JSON.parse(JSON.stringify(DD))}}
-function save(){localStorage.setItem(SK,JSON.stringify(D))}
-function getPw(){return localStorage.getItem(PK)||DP}
-function setPw(p){localStorage.setItem(PK,p)}
-
 /* ── HELPERS ──────────────────────────────────────────────── */
 function esc(s){if(s==null)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function fd(d){if(!d)return'';try{const[y,m,dd]=d.split('-');return dd+'/'+m+'/'+y}catch(_){return d}}
 function openLink(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a)}
-let _tt;function toast(m){clearTimeout(_tt);const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');_tt=setTimeout(()=>t.classList.remove('show'),2800)}
+let _tt;function toast(m){clearTimeout(_tt);const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');_tt=setTimeout(()=>t.classList.remove('show'),3200)}
+function authErr(code){
+  const m={
+    'auth/invalid-email':'E-mail inválido.',
+    'auth/user-disabled':'Esta conta foi desativada.',
+    'auth/user-not-found':'E-mail ou senha incorretos.',
+    'auth/wrong-password':'E-mail ou senha incorretos.',
+    'auth/invalid-credential':'E-mail ou senha incorretos.',
+    'auth/too-many-requests':'Muitas tentativas. Tente novamente mais tarde.',
+    'auth/email-already-in-use':'Este e-mail já está cadastrado.',
+    'auth/weak-password':'A senha deve ter ao menos 6 caracteres.',
+    'auth/network-request-failed':'Falha de conexão. Verifique sua internet.'
+  };
+  return m[code]||('Erro: '+code);
+}
 
 /* ── MOBILE NAV ───────────────────────────────────────────── */
 function toggleNav(){
@@ -525,15 +648,10 @@ function toggleNav(){
   list.classList.toggle('hidden',isOpen);
   arrow.classList.toggle('open',!isOpen);
 }
-function closeNavMob(){
-  document.getElementById('navMobList').classList.add('hidden');
-  document.getElementById('navArrow').classList.remove('open');
-}
+function closeNavMob(){document.getElementById('navMobList').classList.add('hidden');document.getElementById('navArrow').classList.remove('open')}
 function goTo(id){
   closeNavMob();
-  const el=document.getElementById(id);
-  if(!el)return;
-  // Account for sticky nav height
+  const el=document.getElementById(id);if(!el)return;
   const navH=(document.getElementById('navStrip').offsetHeight||document.getElementById('navMob').offsetHeight||0);
   const top=el.getBoundingClientRect().top+window.scrollY-navH-8;
   window.scrollTo({top,behavior:'smooth'});
@@ -569,7 +687,8 @@ function mkCard(c,i){
   const v=(c.ini||c.fim)?`<div class="card-vig">📅 ${c.ini?'Início: '+fd(c.ini):''}${c.ini&&c.fim?' – ':''}${c.fim?'Encerramento: '+fd(c.fim):''}</div>`:'';
   const lbl1=esc(c.c1||'Turno');
   const lbl2=esc(c.c2||'Horário');
-  const rs=(c.linhas||[]).map(l=>{
+  const linhasAtivas=(c.linhas||[]).filter(l=>l.ativo!==false);
+  const rs=linhasAtivas.length ? linhasAtivas.map(l=>{
     let a='';
     if(l.p) a+=`<span class="label-period ${esc(l.p)}">${esc(l.pl||l.p)}</span>`;
     if(l.fr) a+=`${l.p?'<br>':''}<span class="freq-tag">${esc(l.fr)}</span>`;
@@ -584,7 +703,7 @@ function mkCard(c,i){
       <td data-label="${lbl2}">${b}</td>
       <td data-label="Valor">${esc(l.vl)}</td>
     </tr>`;
-  }).join('');
+  }).join('') : `<tr><td colspan="3" style="text-align:center;color:#999;padding:16px;font-style:italic">Sem turmas disponíveis no momento</td></tr>`;
   const wa=(D.meta.wa||'').replace(/'/g,'%27');
   const ex=(D.meta.exp||'').replace(/'/g,'%27');
   return`
@@ -617,29 +736,91 @@ function rFtr(){
   document.getElementById('appFooter').innerHTML=`<strong>SESI</strong> – Serviço Social da Indústria${v} &nbsp;|&nbsp; Informações sujeitas a alteração sem aviso prévio.`;
 }
 
-/* ── AUTH ─────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   🔥 FIREBASE: INICIALIZAÇÃO, DADOS EM TEMPO REAL E AUTH
+   ═══════════════════════════════════════════════════════════ */
+let unsubData=null;
+
+function initFirebase(){
+  firebase.initializeApp(firebaseConfig);
+  db=firebase.firestore();
+
+  // Sincronização em tempo real dos dados da tabela
+  unsubData=db.collection('sesi_tabela').doc('dados').onSnapshot(doc=>{
+    document.getElementById('syncDot')?.classList.remove('off');
+    if(doc.exists){
+      D=doc.data();
+    }else{
+      D=JSON.parse(JSON.stringify(DD));
+      db.collection('sesi_tabela').doc('dados').set(D).catch(()=>{});
+    }
+    onDataUpdate();
+  }, err=>{
+    console.error(err);
+    document.getElementById('syncDot')?.classList.add('off');
+    if(!D){D=JSON.parse(JSON.stringify(DD));onDataUpdate();}
+    toast('⚠️ Sem conexão com o banco de dados.');
+  });
+
+  // Estado de autenticação
+  firebase.auth().onAuthStateChanged(user=>{
+    currentUser=user;
+    logged=!!user;
+    if(user){
+      document.getElementById('admEmail').textContent=user.email;
+    }
+  });
+}
+
+function onDataUpdate(){
+  renderAll();
+  if(!logged)return;
+  rList();
+  const cfgFocus=document.activeElement&&document.getElementById('tab-cfg')?.contains(document.activeElement);
+  if(!cfgFocus)loadCfg();
+}
+
+/* ── SAVE (grava no Firestore) ───────────────────────────── */
+function save(){
+  if(!db)return;
+  db.collection('sesi_tabela').doc('dados').set(D).catch(err=>{
+    console.error(err);toast('❌ Erro ao salvar: '+err.message);
+  });
+}
+
+/* ── AUTH: LOGIN / LOGOUT ─────────────────────────────────── */
 function handleTrig(){logged?showPanel():showLogin()}
 function showLogin(){
   document.getElementById('loginOv').classList.remove('hidden');
+  document.getElementById('lemail').value='';
   document.getElementById('lpwd').value='';
   document.getElementById('lerr').classList.add('hidden');
-  setTimeout(()=>document.getElementById('lpwd').focus(),80);
+  setTimeout(()=>document.getElementById('lemail').focus(),80);
 }
 function hideLogin(){document.getElementById('loginOv').classList.add('hidden')}
+
 function doLogin(){
-  if(document.getElementById('lpwd').value===getPw()){
-    logged=true;hideLogin();showPanel();
-  }else{
-    document.getElementById('lerr').classList.remove('hidden');
-    document.getElementById('lpwd').select();
-  }
+  const email=document.getElementById('lemail').value.trim();
+  const pwd=document.getElementById('lpwd').value;
+  const err=document.getElementById('lerr');
+  const btn=document.getElementById('loginBtn');
+  err.classList.add('hidden');
+  if(!email||!pwd){err.textContent='Informe e-mail e senha.';err.classList.remove('hidden');return}
+  btn.disabled=true;btn.innerHTML='<span class="lspin"></span>Entrando...';
+  firebase.auth().signInWithEmailAndPassword(email,pwd)
+    .then(()=>{hideLogin();showPanel()})
+    .catch(e=>{err.textContent=authErr(e.code);err.classList.remove('hidden')})
+    .finally(()=>{btn.disabled=false;btn.textContent='Entrar'});
 }
+
 function doLogout(){
-  logged=false;
-  document.getElementById('admPanel').classList.add('hidden');
-  document.getElementById('backBtn').classList.add('hidden');
-  document.getElementById('admTrig').classList.remove('hidden');
+  firebase.auth().signOut().then(()=>{
+    document.getElementById('admPanel').classList.add('hidden');
+    document.getElementById('backBtn').classList.add('hidden');
+    document.getElementById('admTrig').classList.remove('hidden');
+  });
 }
+
 function goPublic(){
   document.getElementById('admPanel').classList.add('hidden');
   document.getElementById('backBtn').classList.remove('hidden');
@@ -651,49 +832,41 @@ function showPanel(){
   document.getElementById('admTrig').classList.remove('hidden');
   tabHistory=['cfg'];
   swTab('cfg',false);
-  loadCfg();rList();
+  loadCfg();rList();rAdmins();
 }
 
 /* ── TABS COM HISTÓRICO ───────────────────────────────────── */
-const TAB_LABELS={cfg:'⚙️ Configurações',cursos:'🏅 Modalidades',senha:'🔐 Alterar Senha',bkp:'💾 Backup'};
-let tabHistory=['cfg'];   // pilha de abas visitadas
+const TAB_LABELS={cfg:'⚙️ Configurações',cursos:'🏅 Modalidades',admins:'👥 Administradores',senha:'🔐 Minha Senha',bkp:'💾 Backup'};
+let tabHistory=['cfg'];
 
 function swTab(t,addHistory=true){
   if(addHistory){
     const cur=tabHistory[tabHistory.length-1];
-    if(cur!==t) tabHistory.push(t);
+    if(cur!==t)tabHistory.push(t);
   }
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
   document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('hidden',p.id!=='tab-'+t));
+  if(t==='admins')rAdmins();
   updBreadcrumb();
 }
-
 function backTab(){
-  if(tabHistory.length<=1) return;
-  tabHistory.pop();                                 // remove aba atual
-  const prev=tabHistory[tabHistory.length-1];
-  swTab(prev,false);                                // navega sem empilhar
+  if(tabHistory.length<=1)return;
+  tabHistory.pop();
+  swTab(tabHistory[tabHistory.length-1],false);
 }
-
 function updBreadcrumb(){
   const bar=document.getElementById('backBar');
   const bc=document.getElementById('breadcrumb');
-  if(tabHistory.length<=1){bar.classList.add('hidden');return;}
+  if(tabHistory.length<=1){bar.classList.add('hidden');return}
   bar.classList.remove('hidden');
   bc.innerHTML=tabHistory.map((t,i)=>{
     const isCur=i===tabHistory.length-1;
     const lbl=TAB_LABELS[t]||t;
-    if(isCur) return`<span class="crumb cur">${lbl}</span>`;
+    if(isCur)return`<span class="crumb cur">${lbl}</span>`;
     return`<span class="crumb" onclick="jumpTab(${i})">${lbl}</span><span class="sep">›</span>`;
   }).join('');
 }
-
-function jumpTab(idx){
-  // Salta para uma aba anterior do histórico pelo índice
-  tabHistory=tabHistory.slice(0,idx+1);
-  const t=tabHistory[idx];
-  swTab(t,false);
-}
+function jumpTab(idx){tabHistory=tabHistory.slice(0,idx+1);swTab(tabHistory[idx],false)}
 
 /* ── SETTINGS ─────────────────────────────────────────────── */
 function loadCfg(){
@@ -708,47 +881,44 @@ function saveCfg(){
   D.meta.ano=document.getElementById('cfg-ano').value.trim();
   D.meta.wa=document.getElementById('cfg-wa').value.trim();
   D.meta.exp=document.getElementById('cfg-form').value.trim();
-  save();renderAll();toast('✅ Configurações salvas!');
+  save();toast('✅ Configurações salvas!');
 }
 function resetDefault(){
-  if(!confirm('Redefinir TODOS os dados para o padrão? Os dados atuais serão perdidos.'))return;
-  D=JSON.parse(JSON.stringify(DD));save();loadCfg();rList();renderAll();
+  if(!confirm('Redefinir TODOS os dados (em nuvem) para o padrão? Isso afeta TODOS os usuários e não pode ser desfeito.'))return;
+  D=JSON.parse(JSON.stringify(DD));save();loadCfg();rList();
   toast('🔄 Dados redefinidos para o padrão.');
 }
 
 /* ── COURSE LIST ──────────────────────────────────────────── */
 function rList(){
   const el=document.getElementById('clist');
-  if(!D.cursos.length){
-    el.innerHTML='<p style="color:#888;padding:20px;text-align:center">Nenhuma modalidade. Clique em "+ Nova Modalidade".</p>';
-    return;
-  }
+  if(!D.cursos.length){el.innerHTML='<p style="color:#888;padding:20px;text-align:center">Nenhuma modalidade. Clique em "+ Nova Modalidade".</p>';return}
   const total=D.cursos.length;
   const ativos=D.cursos.filter(c=>c.ativo!==false).length;
-  el.innerHTML=`
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 4px 12px;flex-wrap:wrap;gap:8px">
-      <span style="font-size:.78rem;color:#666">Total: <strong>${total}</strong> modalidade(s) &nbsp;·&nbsp; <span style="color:#059669;font-weight:700">${ativos} ativa(s)</span> &nbsp;·&nbsp; <span style="color:#dc2626;font-weight:700">${total-ativos} desabilitada(s)</span></span>
-    </div>`+
+  el.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 4px 12px;flex-wrap:wrap;gap:8px">
+    <span style="font-size:.78rem;color:#666">Total: <strong>${total}</strong> modalidade(s) &nbsp;·&nbsp; <span style="color:#059669;font-weight:700">${ativos} ativa(s)</span> &nbsp;·&nbsp; <span style="color:#dc2626;font-weight:700">${total-ativos} desabilitada(s)</span></span>
+  </div>`+
   D.cursos.map((c,i)=>{
     const ativo=c.ativo!==false;
     const vi=c.ini?` · Início: ${fd(c.ini)}`:'';
     const vf=c.fim?` · Fim: ${fd(c.fim)}`:'';
-    const statusBadge=ativo
-      ? `<span class="acc-status on">● Ativa</span>`
-      : `<span class="acc-status off">● Desabilitada</span>`;
+    const statusBadge=ativo?`<span class="acc-status on">● Ativa</span>`:`<span class="acc-status off">● Desabilitada</span>`;
     const toggleBtn=ativo
       ? `<button class="bsm bs-tof" onclick="toggleAtivo(${i})" title="Desabilitar esta modalidade">🚫 Desativar</button>`
       : `<button class="bsm bs-ton" onclick="toggleAtivo(${i})" title="Reativar esta modalidade">✅ Ativar</button>`;
-    return`
-    <div class="acc${ativo?'':' off'}" id="acc-${i}">
+    const totalH=c.linhas.length;
+    const ativosH=c.linhas.filter(l=>l.ativo!==false).length;
+    const horarioInfo=ativosH<totalH
+      ? `${ativosH}/${totalH} horário(s) ativo(s) <span style="color:#dc2626;font-weight:700">(${totalH-ativosH} desabilitado(s))</span>`
+      : `${totalH} horário(s)`;
+    return`<div class="acc${ativo?'':' off'}" id="acc-${i}">
       <div class="aci">
         <span class="ace">${esc(c.emoji)}</span>
         <div>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-            <span class="acn">${esc(c.nome)}</span>
-            ${statusBadge}
+            <span class="acn">${esc(c.nome)}</span>${statusBadge}
           </div>
-          <div class="acm">${esc(c.dias)} · ${c.linhas.length} horário(s)${vi}${vf}</div>
+          <div class="acm">${esc(c.dias)} · ${horarioInfo}${vi}${vf}</div>
         </div>
       </div>
       <div class="aca">
@@ -756,10 +926,10 @@ function rList(){
         ${toggleBtn}
         <button class="bsm bs-g" onclick="mv(${i},-1)" title="Mover para cima">↑</button>
         <button class="bsm bs-g" onclick="mv(${i},1)"  title="Mover para baixo">↓</button>
-        <button class="bsm bs-g" onclick="showDelConfirm(${i},this)" title="Excluir permanentemente">🗑</button>
+        <button class="bsm bs-g" onclick="showDelConfirm(${i})" title="Excluir permanentemente">🗑</button>
       </div>
       <div class="del-confirm" id="del-${i}">
-        <p>⚠️ Excluir permanentemente "${esc(c.nome)}"? Esta ação não pode ser desfeita e todos os dados serão perdidos.</p>
+        <p>⚠️ Excluir permanentemente "${esc(c.nome)}"? Esta ação afeta TODOS os usuários e não pode ser desfeita.</p>
         <div class="del-btns">
           <button class="bsm bs-d" onclick="del(${i})">Sim, excluir</button>
           <button class="bsm bs-g" onclick="hideDelConfirm(${i})">Cancelar</button>
@@ -768,29 +938,17 @@ function rList(){
     </div>`;
   }).join('');
 }
-function mv(i,d){const j=i+d;if(j<0||j>=D.cursos.length)return;[D.cursos[i],D.cursos[j]]=[D.cursos[j],D.cursos[i]];save();rList();renderAll()}
-function del(i){
-  D.cursos.splice(i,1);
-  save();rList();renderAll();
-  toast('🗑 Modalidade excluída permanentemente.');
-}
+function mv(i,d){const j=i+d;if(j<0||j>=D.cursos.length)return;[D.cursos[i],D.cursos[j]]=[D.cursos[j],D.cursos[i]];save();rList()}
+function del(i){D.cursos.splice(i,1);save();rList();toast('🗑 Modalidade excluída permanentemente.')}
 function toggleAtivo(i){
-  const c=D.cursos[i];
-  const novoEstado=c.ativo===false;
-  c.ativo=novoEstado;
-  save();rList();renderAll();
-  toast(novoEstado?`✅ "${c.nome}" reativada na tabela.`:`🚫 "${c.nome}" desabilitada (dados preservados).`);
+  const c=D.cursos[i];const novo=c.ativo===false;c.ativo=novo;save();rList();
+  toast(novo?`✅ "${c.nome}" reativada na tabela.`:`🚫 "${c.nome}" desabilitada (dados preservados).`);
 }
-function showDelConfirm(i,btn){
-  // Fechar outros confirmations abertos
-  document.querySelectorAll('.del-confirm.show').forEach(el=>{
-    if(el.id!=='del-'+i)el.classList.remove('show');
-  });
+function showDelConfirm(i){
+  document.querySelectorAll('.del-confirm.show').forEach(el=>{if(el.id!=='del-'+i)el.classList.remove('show')});
   document.getElementById('del-'+i).classList.toggle('show');
 }
-function hideDelConfirm(i){
-  document.getElementById('del-'+i).classList.remove('show');
-}
+function hideDelConfirm(i){document.getElementById('del-'+i).classList.remove('show')}
 
 /* ── COURSE EDITOR ────────────────────────────────────────── */
 const PO=[{v:'',l:'Sem turno / Outro'},{v:'manha',l:'Manhã'},{v:'tarde',l:'Tarde'},{v:'noite',l:'Noite'},{v:'fds',l:'Final de Semana'}];
@@ -802,7 +960,7 @@ function openNew(){
   ['ce-nome','ce-emoji','ce-dias','ce-nav','ce-ini','ce-fim'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ce-c1').value='Turno';
   document.getElementById('ce-c2').value='Horário / Faixa';
-  rows=[{p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:''}];
+  rows=[{p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:'',ativo:true}];
   rRows();document.getElementById('ceOv').classList.remove('hidden');
 }
 function openEdit(i){
@@ -827,8 +985,21 @@ function rRows(){
   if(!rows.length){ct.innerHTML='<p style="color:#888;font-size:.82rem;padding:12px">Nenhum horário.</p>';return}
   ct.innerHTML=rows.map((r,i)=>{
     const opts=PO.map(o=>`<option value="${o.v}"${r.p===o.v?' selected':''}>${o.l}</option>`).join('');
-    return`<div class="re">
-      <div class="re-hdr"><span class="re-num">HORÁRIO #${i+1}</span><button onclick="rmRow(${i})" class="re-del">✕ Remover</button></div>
+    const ativo=r.ativo!==false;
+    const statusBadge=ativo
+      ? `<span class="acc-status on">● Disponível</span>`
+      : `<span class="acc-status off">● Desabilitado</span>`;
+    const toggleBtn=ativo
+      ? `<button class="bsm bs-tof" onclick="toggleRowAtivo(${i})" title="Ocultar este horário da tabela pública (turma cheia/descontinuada)">🚫 Desabilitar</button>`
+      : `<button class="bsm bs-ton" onclick="toggleRowAtivo(${i})" title="Voltar a exibir este horário na tabela pública">✅ Habilitar</button>`;
+    return`<div class="re${ativo?'':' off'}">
+      <div class="re-hdr">
+        <span class="re-num">HORÁRIO #${i+1}</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          ${statusBadge}${toggleBtn}
+          <button onclick="rmRow(${i})" class="re-del">✕ Remover</button>
+        </div>
+      </div>
       <div class="re-grid">
         <div class="fg"><label>Turno / Período</label><select onchange="chP(${i},this.value)">${opts}</select></div>
         <div class="fg"><label>Label do Turno</label><input type="text" value="${esc(r.pl)}" oninput="rs(${i},'pl',this.value)" placeholder="Manhã / Tarde..." /></div>
@@ -843,8 +1014,9 @@ function rRows(){
 }
 function rs(i,f,v){rows[i][f]=v}
 function chP(i,v){rows[i].p=v;rows[i].pl=PL[v]||'';rRows()}
-function addRow(){rows.push({p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:''});rRows();document.getElementById('rowsCt').lastElementChild?.scrollIntoView({behavior:'smooth',block:'end'})}
+function addRow(){rows.push({p:'tarde',pl:'Tarde',fr:'',ex:'',hr:'',fx:'',vl:'',ativo:true});rRows();document.getElementById('rowsCt').lastElementChild?.scrollIntoView({behavior:'smooth',block:'end'})}
 function rmRow(i){if(rows.length===1&&!confirm('Remover o único horário?'))return;rows.splice(i,1);rRows()}
+function toggleRowAtivo(i){rows[i].ativo=rows[i].ativo===false;rRows()}
 
 function saveCourse(){
   const nome=document.getElementById('ce-nome').value.trim();
@@ -860,25 +1032,103 @@ function saveCourse(){
     fim:document.getElementById('ce-fim').value,
     c1:document.getElementById('ce-c1').value.trim()||'Turno',
     c2:document.getElementById('ce-c2').value.trim()||'Horário / Faixa',
+    ativo:idx>=0?(D.cursos[idx].ativo!==false):true,
     linhas:rows.map(r=>({...r}))
   };
   if(idx>=0)D.cursos[idx]=c;else D.cursos.push(c);
-  save();rList();renderAll();closeModal();
+  save();rList();closeModal();
   toast(idx>=0?'✅ Modalidade atualizada!':'✅ Nova modalidade adicionada!');
 }
 
-/* ── SENHA ────────────────────────────────────────────────── */
+/* ── ADMINISTRADORES (Authentication + Firestore) ────────── */
+function addAdmin(){
+  const email=document.getElementById('adm-email').value.trim();
+  const pwd=document.getElementById('adm-pwd').value;
+  const msg=document.getElementById('smsg-adm');
+  const btn=document.getElementById('addAdmBtn');
+  if(!email||!pwd){smsgEl(msg,'❌ Informe e-mail e senha provisória.','err');return}
+  if(pwd.length<6){smsgEl(msg,'❌ A senha deve ter ao menos 6 caracteres.','err');return}
+  btn.disabled=true;btn.textContent='Cadastrando...';
+
+  // App secundário para não deslogar o admin atual
+  const secName='Secondary_'+Date.now();
+  const secApp=firebase.initializeApp(firebaseConfig,secName);
+  secApp.auth().createUserWithEmailAndPassword(email,pwd)
+    .then(()=>db.collection('sesi_admins').doc(email.toLowerCase()).set({
+      email:email,
+      addedAt:new Date().toISOString(),
+      addedBy:currentUser?currentUser.email:'—'
+    }))
+    .then(()=>{
+      smsgEl(msg,`✅ Administrador "${email}" cadastrado com sucesso!`,'ok');
+      document.getElementById('adm-email').value='';
+      document.getElementById('adm-pwd').value='';
+      rAdmins();
+    })
+    .catch(e=>smsgEl(msg,'❌ '+authErr(e.code),'err'))
+    .finally(()=>{
+      secApp.auth().signOut().catch(()=>{});
+      secApp.delete().catch(()=>{});
+      btn.disabled=false;btn.textContent='➕ Cadastrar Administrador';
+    });
+}
+
+function rAdmins(){
+  if(!db)return;
+  const el=document.getElementById('admList');
+  if(!el)return;
+  el.innerHTML='<p style="color:#888;font-size:.82rem;padding:8px">Carregando...</p>';
+  db.collection('sesi_admins').orderBy('addedAt','asc').get()
+    .then(snap=>{
+      if(snap.empty){el.innerHTML='<p style="color:#888;font-size:.82rem;padding:8px">Nenhum administrador cadastrado por aqui ainda. O primeiro acesso deve ser criado no Firebase Console.</p>';return}
+      el.innerHTML=snap.docs.map(doc=>{
+        const d=doc.data();
+        const initials=(d.email||'?').substring(0,2).toUpperCase();
+        const dt=d.addedAt?new Date(d.addedAt).toLocaleDateString('pt-BR'):'—';
+        const isYou=currentUser&&currentUser.email&&d.email&&currentUser.email.toLowerCase()===d.email.toLowerCase();
+        return`<div class="adm-item">
+          <div class="aii">
+            <div class="adm-avatar">${esc(initials)}</div>
+            <div>
+              <div class="adm-email">${esc(d.email)}${isYou?'<span class="adm-you">Você</span>':''}</div>
+              <div class="adm-meta">Adicionado em ${dt}${d.addedBy?' por '+esc(d.addedBy):''}</div>
+            </div>
+          </div>
+          <button class="bsm bs-d" onclick="rmAdminEntry('${esc(doc.id)}','${esc(d.email)}')" title="Remover da lista">🗑 Remover da lista</button>
+        </div>`;
+      }).join('');
+    })
+    .catch(err=>{el.innerHTML='<p style="color:#dc2626;font-size:.82rem;padding:8px">Erro ao carregar: '+err.message+'</p>'});
+}
+
+function rmAdminEntry(docId,email){
+  if(!confirm(`Remover "${email}" desta lista?\n\nATENÇÃO: isso NÃO revoga o acesso da conta. Para revogar de verdade, exclua o usuário em Firebase Console → Authentication → Users.`))return;
+  db.collection('sesi_admins').doc(docId).delete()
+    .then(()=>{toast('🗑 Removido da lista.');rAdmins()})
+    .catch(err=>alert('Erro: '+err.message));
+}
+
+/* ── MINHA SENHA ──────────────────────────────────────────── */
 function alterSenha(){
   const at=document.getElementById('s-at').value;
   const nv=document.getElementById('s-nv').value;
   const cf=document.getElementById('s-cf').value;
-  if(at!==getPw()){smsg('❌ Senha atual incorreta.','err');return}
-  if(nv.length<6){smsg('❌ Mínimo 6 caracteres.','err');return}
-  if(nv!==cf){smsg('❌ As senhas não coincidem.','err');return}
-  setPw(nv);['s-at','s-nv','s-cf'].forEach(id=>document.getElementById(id).value='');
-  smsg('✅ Senha alterada com sucesso!','ok');
+  const msg=document.getElementById('smsg-s');
+  if(!at||!nv||!cf){smsgEl(msg,'❌ Preencha todos os campos.','err');return}
+  if(nv.length<6){smsgEl(msg,'❌ A nova senha deve ter ao menos 6 caracteres.','err');return}
+  if(nv!==cf){smsgEl(msg,'❌ As senhas não coincidem.','err');return}
+  const user=firebase.auth().currentUser;
+  if(!user){smsgEl(msg,'❌ Sessão expirada. Faça login novamente.','err');return}
+  const cred=firebase.auth.EmailAuthProvider.credential(user.email,at);
+  user.reauthenticateWithCredential(cred)
+    .then(()=>user.updatePassword(nv))
+    .then(()=>{
+      ['s-at','s-nv','s-cf'].forEach(id=>document.getElementById(id).value='');
+      smsgEl(msg,'✅ Senha alterada com sucesso!','ok');
+    })
+    .catch(e=>smsgEl(msg,'❌ '+authErr(e.code),'err'));
 }
-function smsg(t,tp){const el=document.getElementById('smsg-s');el.textContent=t;el.className='smsg '+tp;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),3500)}
+function smsgEl(el,t,tp){el.textContent=t;el.className='smsg '+tp;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),4500)}
 
 /* ── BACKUP ───────────────────────────────────────────────── */
 function exportar(){
@@ -895,8 +1145,8 @@ function importar(inp){
     try{
       const nd=JSON.parse(ev.target.result);
       if(!nd.meta||!Array.isArray(nd.cursos))throw new Error();
-      if(!confirm(`Importar backup com ${nd.cursos.length} modalidade(s)?\nOs dados atuais serão substituídos.`))return;
-      D=nd;save();loadCfg();rList();renderAll();toast('✅ Dados importados!');
+      if(!confirm(`Importar backup com ${nd.cursos.length} modalidade(s)?\nOs dados em NUVEM serão substituídos para TODOS os usuários.`))return;
+      D=nd;save();loadCfg();rList();toast('✅ Dados importados!');
     }catch(_){alert('Arquivo de backup inválido ou corrompido.')}
     inp.value='';
   };
@@ -905,15 +1155,21 @@ function importar(inp){
 
 /* ── INIT ─────────────────────────────────────────────────── */
 document.getElementById('lpwd').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('lemail').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('lpwd').focus()});
 document.getElementById('loginOv').addEventListener('click',e=>{if(e.target===e.currentTarget)hideLogin()});
-// Fechar nav mobile ao clicar fora
 document.addEventListener('click',e=>{
   const mob=document.getElementById('navMob');
   if(mob&&!mob.contains(e.target))closeNavMob();
 });
 
-load();
-renderAll();
+// Verifica se o Firebase foi configurado
+if(firebaseConfig.apiKey==='SUA_API_KEY_AQUI'){
+  document.getElementById('setupOv').classList.remove('hidden');
+  D=JSON.parse(JSON.stringify(DD));
+  renderAll();
+}else{
+  initFirebase();
+}
 </script>
 </body>
 </html>
